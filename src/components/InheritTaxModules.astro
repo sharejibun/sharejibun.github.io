@@ -1,17 +1,28 @@
 ---
-import { SITE_CONFIG } from '@/config/site';
+import { SITE_CONFIG, withBase } from '@/config/site';
 ---
 
 <section class="section" id="inherit-tax">
   <div class="container">
     <div class="section-head">
-      <span class="section-label">05 · TAX &amp; INHERITANCE</span>
+      <span class="section-label">05 · 상속 · 토지 세무 요약</span>
       <h2 class="section-title">2026년 5월 10일 이후 공동상속주택·토지·임야 소수지분 세무 요약</h2>
       <p class="section-desc">
         다주택자 양도세 중과 유예가 2026년 5월 9일 자로 종료되어, {SITE_CONFIG.taxReferenceDate} 양도분부터는
         공동상속 소수지분의 주택 수 판정과 유상 추가 매입 지분 구분을 정확히 확인하셔야 합니다.
       </p>
     </div>
+
+    <figure class="visual-plate-top">
+      <img
+        src={withBase('/images/inherit-tax-map.webp')}
+        alt="2026년 5월 10일 이후 공동상속 소수지분 취득세·양도세·종합부동산세 및 상속 토지 비사업용 제외 3축 요약 구조도"
+        width="1600"
+        height="780"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
 
     <div class="table-wrap" role="region" aria-label="2026년 5월 10일 이후 공동상속주택 소수지분 세무 요약표">
       <table>

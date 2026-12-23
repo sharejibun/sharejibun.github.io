@@ -88,6 +88,15 @@ if (existsSync(join(distDir, 'rss.xml'))) {
   }
 }
 
+for (const imgName of ['solo-transfer-structure.webp', 'seller-journey-map.webp', 'inherit-tax-map.webp']) {
+  if (!existsSync(join(distDir, 'images', imgName))) {
+    errors.push(`Missing editorial visual plate: images/${imgName}`);
+  }
+}
+if (existsSync(join(distDir, 'images', 'office-architecture.webp'))) {
+  errors.push('Old office-architecture.webp should be removed.');
+}
+
 for (const ogName of ['default.png', 'solo-sale.png', 'inherit-land.png']) {
   const ogPath = join(distDir, 'og', ogName);
   if (!existsSync(ogPath)) {
@@ -158,7 +167,16 @@ for (const file of htmlFiles) {
     if (!/"@type"\s*:\s*"FAQPage"/i.test(html)) {
       errors.push(`[${rel}] Missing FAQPage JSON-LD.`);
     }
-    for (const leak of ['매도 전 3대 현실 대안', '리스크 할인 구조 안내', '우선 제안을 먼저', '최후 대안으로']) {
+    for (const leak of [
+      '매도 전 3대 현실 대안',
+      '리스크 할인 구조 안내',
+      '우선 제안을 먼저',
+      '최후 대안으로',
+      'REVIEW CRITERIA',
+      '2 CHANNELS ONLY',
+      'KAKAO OPEN CHAT',
+      '카카오톡 1:1',
+    ]) {
       if (html.includes(leak)) {
         errors.push(`[${rel}] Removed reverse-selling phrase detected: ${leak}`);
       }

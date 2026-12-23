@@ -704,20 +704,21 @@ textarea {
   margin: 0;
 }
 
-.editorial-figure img {
+.editorial-figure img,
+.visual-plate img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
-  filter: saturate(0.9);
+  background: var(--bg);
 }
 
-.editorial-figure figcaption {
-  margin-top: 8px;
-  font-size: 0.78rem;
-  color: var(--ink-caption);
+.visual-plate {
+  margin: 28px 0 0;
+}
+
+.visual-plate-top {
+  margin: 0 0 28px;
 }
 
 .principle-list {

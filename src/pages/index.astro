@@ -27,8 +27,8 @@ const criteria = [
   },
   {
     num: '04',
-    title: '세무·처분 일정 및 대안 적합성',
-    body: '상속 지분과 유상 추가 취득 지분의 혼재 여부(사전-2020-법규재산-0566), 상속 후 5년 이내 양도·8년 재촌 특례 해당 여부를 살펴보고, 타 공유자 협의나 분할심판이 더 유리한지도 함께 안내합니다.',
+    title: '세무·처분 일정 사전 체크',
+    body: '상속 지분과 유상 추가 취득 지분의 혼재 여부(사전-2020-법규재산-0566), 상속 후 5년 이내 양도·8년 재촌 특례 해당 여부를 사전에 정리해 드립니다.',
     docs: '취득 원인·시기 확인 내용 (계약 전 세무사 최종 확인 필수)',
   },
 ];
@@ -37,7 +37,7 @@ const processSteps = [
   {
     num: 'STEP 01',
     title: '접수',
-    desc: '카카오톡 1:1 또는 문자 상담으로 기본 물건 정보를 전달합니다.',
+    desc: '카카오톡 상담 또는 문자 상담으로 기본 물건 정보를 전달합니다.',
   },
   {
     num: 'STEP 02',
@@ -46,8 +46,8 @@ const processSteps = [
   },
   {
     num: 'STEP 03',
-    title: '가능/보류 및 조건 안내',
-    desc: '매입 가능·보류 여부와 할인 반영 근거, 대안 절차를 투명하게 설명합니다.',
+    title: '가능 여부 및 조건 안내',
+    desc: '매입 가능 여부와 권리·점유 여건이 반영된 매입 조건을 서면으로 안내합니다.',
   },
   {
     num: 'STEP 04',
@@ -145,7 +145,7 @@ const faqSchema: Record<string, unknown> = {
         </div>
         <div class="hero-notes">
           <span>타 공유자 미연락 원칙</span>
-          <span>문자·카톡 우선 소통</span>
+          <span>카카오톡·문자 비공개 소통</span>
           <span>사해행위·기획부동산 매입 제외</span>
         </div>
       </div>
@@ -170,7 +170,7 @@ const faqSchema: Record<string, unknown> = {
           </div>
           <div class="doc-dl-row">
             <dt>회신 흐름</dt>
-            <dd>접수 → 공적장부 확인 → 가능/보류 및 리스크 할인 조건 안내 → 계약 여부 결정</dd>
+            <dd>문의 접수 → 공적장부 확인 → 가능 여부 및 서면 조건 안내 → 계약 여부 결정</dd>
           </div>
           <div class="doc-dl-row">
             <dt>거래 성격</dt>
@@ -190,7 +190,7 @@ const faqSchema: Record<string, unknown> = {
   <section class="section section-alt" id="criteria">
     <div class="container">
       <div class="section-head">
-        <span class="section-label">01 · REVIEW CRITERIA</span>
+        <span class="section-label">01 · 검토 기준</span>
         <h2 class="section-title">공유지분 1차 검토 4대 기준</h2>
         <p class="section-desc">
           단순 지분율만으로 가격을 정하지 않습니다. 공적장부상 권리 제한과 실제 환가 가능성을 아래 순서로 확인합니다.
@@ -217,7 +217,7 @@ const faqSchema: Record<string, unknown> = {
   <section class="section" id="eligibility">
     <div class="container">
       <div class="section-head">
-        <span class="section-label">02 · ELIGIBILITY</span>
+        <span class="section-label">02 · 검토 대상 · 제외 기준</span>
         <h2 class="section-title">매입 검토 가능 대상 vs 보류·제외 기준</h2>
         <p class="section-desc">
           법적 처분 제한이 있거나 분쟁·권리 하자가 해소되지 않는 물건은 사전에 명확히 보류·제외합니다.
@@ -251,7 +251,7 @@ const faqSchema: Record<string, unknown> = {
   <section class="section section-alt" id="process">
     <div class="container">
       <div class="section-head">
-        <span class="section-label">03 · PROCESS</span>
+        <span class="section-label">03 · 진행 절차</span>
         <h2 class="section-title">진행 절차</h2>
         <p class="section-desc">
           접수부터 소유권이전·잔금 정산까지 5단계로 진행하며, 모든 서류와 조건은 계약 전에 서면으로 안내합니다.
@@ -266,6 +266,16 @@ const faqSchema: Record<string, unknown> = {
           </div>
         ))}
       </div>
+      <figure class="visual-plate">
+        <img
+          src={withBase('/images/seller-journey-map.webp')}
+          alt="매도인 준비 사항과 공유지분매입센터 실무 처리 범위를 5단계로 비교한 흐름도"
+          width="1600"
+          height="760"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
       <p style="margin:14px 0 0; font-size:0.82rem; color:var(--ink-caption);">
         ※ 부동산 거래신고 등에 관한 법률 제3조에 따라 계약 체결일로부터 30일 이내 실거래가를 신고합니다.
         동일 순위번호 내 동명이인 공유자 중 일부가 지분을 이전하는 경우에는 대법원 등기예규 제1313호에 따라 등기목적과 지분을 명확히 특정합니다.
@@ -276,22 +286,31 @@ const faqSchema: Record<string, unknown> = {
   <!-- 비밀보장 및 유의사항 -->
   <section class="section" id="confidentiality">
     <div class="container">
+      <div class="section-head">
+        <span class="section-label">비밀보장 원칙</span>
+        <h2 class="section-title">타 공유자에게 알리지 않는 비공개 단독 이전 구조</h2>
+        <p class="section-desc">
+          검토·협의 단계에서 다른 공유자·가족·임차인에게 연락하지 않으며, 본인 기본 서류만으로 단독 매매와 동시 등기를 마무리합니다.
+        </p>
+      </div>
+
+      <figure class="visual-plate-top">
+        <img
+          src={withBase('/images/solo-transfer-structure.webp')}
+          alt="민법 제263조에 따라 타 공유자 미연락 경계를 유지하며 본인 지분만 단독 이전하는 3단계 실무 구조도"
+          width="1600"
+          height="900"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
       <div class="editorial-split">
         <div id="editorialMediaSlot">
-          <figure class="editorial-figure" style="margin-bottom:20px;">
-            <img
-              src={withBase('/images/office-architecture.webp')}
-              alt="차분한 회색 석재와 유리 외관의 현대식 업무 건물"
-              width="1200"
-              height="675"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
           <div class="doc-card" style="background:var(--bg); border-top:2px solid var(--brass);">
             <div class="doc-card-head">
               <h2>가격 산정 및 유의사항 안내</h2>
-              <span>TRANSPARENCY</span>
+              <span>서면 안내 기준</span>
             </div>
             <dl class="doc-dl">
               <div class="doc-dl-row">
@@ -310,8 +329,6 @@ const faqSchema: Record<string, unknown> = {
           </div>
         </div>
         <div>
-          <span class="section-label">CONFIDENTIALITY</span>
-          <h2 class="section-title" style="font-size:1.55rem;">비밀보장 및 유의사항</h2>
           <ul class="principle-list">
             <li>
               <strong>타 공유자 동의 불필요 (민법 제263조 원칙)</strong>
@@ -319,7 +336,7 @@ const faqSchema: Record<string, unknown> = {
             </li>
             <li>
               <strong>상담 단계 비공개 원칙</strong>
-              <span>예비 검토와 조건 협의 중에는 다른 공유자·가족·임차인에게 연락하거나 방문하지 않으며, 문자·카카오톡을 우선 소통 수단으로 사용합니다.</span>
+              <span>예비 검토와 조건 협의 중에는 다른 공유자·가족·임차인에게 연락하거나 방문하지 않으며, 카카오톡·문자 상담으로만 소통합니다.</span>
             </li>
             <li>
               <strong>산정 기준의 투명한 서면 안내</strong>
@@ -345,7 +362,7 @@ const faqSchema: Record<string, unknown> = {
     <div class="container">
       <div class="section-head" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:14px; max-width:none;">
         <div>
-          <span class="section-label">07 · PRACTICE GUIDES</span>
+          <span class="section-label">07 · 실무 참고 가이드</span>
           <h2 class="section-title" style="margin-bottom:6px;">실무 참고 가이드</h2>
           <p class="section-desc">계약·세무·등기 판단에 직접 필요한 법령과 유권해석만 정리했습니다.</p>
         </div>
@@ -371,7 +388,7 @@ const faqSchema: Record<string, unknown> = {
       <section class="section section-alt" id="faq">
     <div class="container" style="max-width:860px;">
       <div class="section-head">
-        <span class="section-label">08 · FAQ</span>
+        <span class="section-label">08 · 자주 묻는 질문</span>
         <h2 class="section-title">자주 묻는 질문</h2>
       </div>
       <div class="faq-list">
