@@ -1362,7 +1362,7 @@ tbody tr:last-child td {
   color: #8f9aa5;
 }
 
-/* Mobile 3-split sticky bar (max-width: 768px, flat solid) */
+/* Mobile 2-split sticky bar (max-width: 768px, Kakao + SMS only) */
 .mobile-sticky-bar {
   position: fixed;
   left: 0;
@@ -1370,7 +1370,7 @@ tbody tr:last-child td {
   bottom: 0;
   z-index: 65;
   display: none;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   height: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background: var(--bg);

@@ -40,9 +40,8 @@ const orgSchema: Record<string, unknown> = {
   '@id': `${SITE_CONFIG.siteUrl}/#organization`,
   name: SITE_CONFIG.brandName,
   url: `${SITE_CONFIG.siteUrl}/`,
-  telephone: SITE_CONFIG.phoneDisplay,
   description: SITE_CONFIG.disclaimerLegal,
-  sameAs: [SITE_CONFIG.kakaoUrl],
+  sameAs: [SITE_CONFIG.kakaoUrl, SITE_CONFIG.smsUrl],
 };
 
 const breadcrumbSchema: Record<string, unknown> = {

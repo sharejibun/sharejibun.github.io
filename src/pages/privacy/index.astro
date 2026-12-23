@@ -5,7 +5,7 @@ import { SITE_CONFIG, withBase } from '@/config/site';
 
 <BaseLayout
   title={`개인정보처리방침 | ${SITE_CONFIG.brandName}`}
-  description="공유지분매입센터의 개인정보 보호법 제15조 제2항 4대 필수 고지, 보유 기간(1년) 및 국외 이전 여부 안내."
+  description="공유지분매입센터의 개인정보 보호법 제15조 제2항 4대 필수 고지 및 무저장 안내."
   ogImage="/og/default.png"
   canonicalPath="/privacy/"
   breadcrumbs={[
@@ -22,7 +22,7 @@ import { SITE_CONFIG, withBase } from '@/config/site';
 
         <h1 style="margin:0 0 12px; font-size:1.75rem; letter-spacing:-0.025em;">개인정보처리방침</h1>
         <p class="num" style="margin:0 0 28px; color:var(--ink-caption); font-size:0.86rem;">
-          시행일: 2026년 12월 23일 · 운영: {SITE_CONFIG.brandName} ({SITE_CONFIG.phoneDisplay})
+          시행일: 2026년 12월 23일 · 운영: {SITE_CONFIG.brandName}
         </p>
 
         <div class="article-body">
@@ -40,33 +40,27 @@ import { SITE_CONFIG, withBase } from '@/config/site';
             </table>
           </div>
 
-          <h2>2. 접수 처리 및 보관 방식</h2>
+          <h2>2. 웹사이트 자체 개인정보 미저장 원칙</h2>
           <p>
-            2단계 간편 접수 폼으로 제출하신 정보는 Cloudflare Workers API를 거쳐 Cloudflare D1 보안 저장소에 기록되며,
-            담당자 알림 메일 발송 및 1차 검토 회신 목적으로만 이용됩니다.
-            접수일로부터 1년 보관하거나 상담 종료·파기 요청 시 지체 없이 파기합니다.
+            본 웹사이트는 별도의 입력 폼이나 저장 데이터베이스 없이 정적 안내 페이지로 운영됩니다.
+            공유지분 매입 검토 상담은 공식 카카오톡 오픈채팅 및 문자 상담을 통해서만 진행되며,
+            고객이 직접 보내주신 메시지만 1차 검토 및 회신 목적으로 이용됩니다.
           </p>
 
-          <h2>3. 개인정보 처리 위탁 및 국외 이전 안내</h2>
+          <h2>3. 고유식별·민감정보 입력 금지</h2>
           <p>
-            상담 접수 API 및 데이터베이스 운영을 위해 Cloudflare, Inc.(미국 등 글로벌 네트워크) 인프라를 이용하며,
-            접수된 항목(연락처, 주소/사건번호, 물건 유형, 선택 기재 항목, 접속 유입 주소, 단방향 IP 해시)은 TLS 암호화 구간을 통해 전송·저장됩니다.
-            자세한 열람·파기 요청은 대표번호({SITE_CONFIG.phoneDisplay}) 또는 카카오톡 1:1 상담으로 접수하실 수 있습니다.
+            주민등록번호, 계좌번호, 신용정보 등은 상담 메시지에 기재하지 마시기 바랍니다.
           </p>
 
-          <h2>4. 고유식별·민감정보 입력 금지</h2>
+          <h2>4. 열람·정정·삭제 요청</h2>
           <p>
-            주민등록번호, 계좌번호, 신용정보 등은 입력하지 마시기 바랍니다. 상담 접수 폼에는 주민등록번호·카드번호 패턴 입력을 자동 차단하는 안전장치가 적용되어 있습니다.
-          </p>
-
-          <h2>5. 열람·정정·삭제 요청</h2>
-          <p>
-            상담 과정에서 전달된 정보의 열람·정정·삭제·처리정지 요청은 대표번호({SITE_CONFIG.phoneDisplay}) 또는
-            공식 <a href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer" data-cta="kakao_chat_click" style="color:var(--navy); font-weight:600; text-decoration:underline;">카카오톡 1:1 상담</a>으로
+            상담 과정에서 전달된 정보의 열람·정정·삭제·처리정지 요청은 공식
+            <a href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer" data-cta="kakao_chat_click" style="color:var(--navy); font-weight:600; text-decoration:underline;">카카오톡 1:1 상담</a>
+            또는 <a href={SITE_CONFIG.smsUrl} target="_blank" rel="noopener noreferrer" data-cta="sms_click" style="color:var(--navy); font-weight:600; text-decoration:underline;">문자 상담</a>으로
             연락하시면 지체 없이 조치하겠습니다.
           </p>
 
-          <h2>6. 법적 안내</h2>
+          <h2>5. 법적 안내</h2>
           <p>{SITE_CONFIG.disclaimerLegal}</p>
         </div>
       </article>

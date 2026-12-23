@@ -80,11 +80,8 @@ const related = GUIDE_ARTICLES.filter((g) => g.slug !== article.slug).slice(0, 3
         </div>
 
         <div style="margin-top:24px; display:flex; flex-wrap:wrap; gap:10px;">
-          <a class="btn btn-primary btn-lg" href={withBase('/#consult')} data-cta="guide_consult_click">
-            무료 1차 검토 접수
-          </a>
           <a
-            class="btn btn-kakao-outline btn-lg"
+            class="btn btn-primary btn-lg"
             href={SITE_CONFIG.kakaoUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -92,8 +89,14 @@ const related = GUIDE_ARTICLES.filter((g) => g.slug !== article.slug).slice(0, 3
           >
             카카오톡 1:1 비밀상담
           </a>
-          <a class="btn btn-secondary btn-lg num" href={SITE_CONFIG.phoneHref} data-cta="tel_click">
-            전화 {SITE_CONFIG.phoneDisplay}
+          <a
+            class="btn btn-secondary btn-lg"
+            href={SITE_CONFIG.smsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="sms_click"
+          >
+            문자 상담 바로가기
           </a>
         </div>
       </article>

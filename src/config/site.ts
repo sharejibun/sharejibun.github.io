@@ -4,21 +4,12 @@ export const SITE_CONFIG = {
   brandSub: '공유지분 직접 매입 실무 검토',
   siteTitle: '공유지분 단독매도·상속·토지·임야 소수지분 직접 매입 검토 | 공유지분매입센터',
   siteDescription:
-    '공유자 동의 없는 단독매도(민법 제263조)와 2026년 5월 10일 이후 공동상속주택·토지·임야 소수지분 세무·적격성 기준을 정리했습니다. 2단계 간편 접수로 1차 매입 가능 여부를 비공개로 검토받으실 수 있습니다.',
+    '공유자 동의 없는 단독매도(민법 제263조)와 2026년 5월 10일 이후 공동상속주택·토지·임야 소수지분 세무·적격성 기준을 정리했습니다. 카카오톡과 문자 상담으로 1차 매입 가능 여부를 비공개로 검토받으실 수 있습니다.',
   siteUrl: (import.meta.env.SITE || 'https://sharejibun.github.io').replace(/\/$/, ''),
 
-  /** 즉시 상담 채널 단일 상수 (추후 교체 시 이곳만 수정) */
-  phoneDisplay: '1688-0976',
-  phoneHref: 'tel:1688-0976',
-  // 카카오톡 오픈채팅 또는 비즈니스 채널 /chat URL
+  /** 공식 상담 채널 단일 상수 (카카오톡 + 문자 상담 전용) */
   kakaoUrl: 'https://open.kakao.com/o/sS7gZG2i',
-
-  /**
-   * 기존 jiggyj744-ctrl.github.io 와 동일한 Cloudflare Worker + D1 + 이메일 알림 파이프라인
-   * (주의: Cloudflare Dashboard > jauction-lead-api > ALLOWED_ORIGINS 에
-   *  https://sharejibun.github.io 추가 필요)
-   */
-  formEndpoint: 'https://jauction-lead-api.jiggyj.workers.dev/lead',
+  smsUrl: 'https://blogsms.net/jigun',
 
   /**
    * 전환 추적 ID (선택 입력)
@@ -43,29 +34,29 @@ export const SITE_CONFIG = {
   privacyItems: [
     {
       label: '수집·이용 목적',
-      value: '공유지분 매입 가능성 1차 검토 및 상담 회신',
+      value: '공유지분 매입 가능성 1차 검토 및 고객이 요청한 카카오톡·문자 상담 회신',
     },
     {
       label: '수집 항목',
       value:
-        '[필수] 연락처, 부동산 주소(지번/단지명) 또는 사건번호, 물건/상황 유형 / [선택] 성함(또는 별칭), 보유 지분율, 연락 희망 방식, 간단 메모 / [자동 수집] 접속 유입 주소, 단방향 암호화 IP 해시, 브라우저 정보 (주민등록번호·계좌번호·신용정보 입력 금지)',
+        '카카오톡·문자 상담 시 고객이 직접 전달한 연락처(또는 카톡 닉네임), 부동산 주소/사건번호, 지분율·상담 메모 (주민등록번호·계좌번호·신용정보 기재 금지)',
     },
     {
       label: '보유 및 이용 기간',
       value:
-        'Cloudflare D1 보안 저장소 및 상담 메일함에 접수일로부터 1년 보관하거나, 상담 종료·파기 요청 시 지체 없이 파기합니다.',
+        '본 웹사이트 자체 서버나 별도 입력 폼에는 개인정보를 수집·저장하지 않습니다. 카카오톡 또는 문자로 직접 전달된 내역은 상담 목적 달성(최대 1년) 또는 삭제 요청 시 지체 없이 파기합니다.',
     },
     {
       label: '동의 거부 권리 및 불이익',
       value:
-        '동의를 거부할 권리가 있습니다. 다만 필수 항목 미동의 시 간편 상담 접수 및 요약 복사 연결이 제한될 수 있으며, 대표번호(1688-0976)로 기본 안내를 받으실 수 있습니다.',
+        '정보 제공을 거부할 권리가 있으며, 상담 진행에 필요한 최소 정보(소재지 또는 사건번호 등) 미제공 시 1차 검토 안내가 제한될 수 있습니다.',
     },
   ],
 } as const;
 
 export function withBase(path: string): string {
   const base = import.meta.env.BASE_URL || '/';
-  if (/^(https?:|tel:|mailto:|#)/.test(path)) return path;
+  if (/^(https?:|mailto:|#)/.test(path)) return path;
   const normalizedBase = base.endsWith('/') ? base : `${base}/`;
   const cleanPath = path.replace(/^\/+/, '');
   return `${normalizedBase}${cleanPath}`;

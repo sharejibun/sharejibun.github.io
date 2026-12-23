@@ -20,9 +20,9 @@ import { SITE_CONFIG, withBase } from '@/config/site';
       </p>
       <div style="display:flex; flex-wrap:wrap; gap:10px;">
         <a class="btn btn-primary" href={withBase('/')}>메인으로 이동</a>
-        <a class="btn btn-secondary" href={withBase('/#consult')}>무료 1차 검토 접수</a>
+        <a class="btn btn-secondary" href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer" data-cta="kakao_chat_click">카카오톡 상담</a>
+        <a class="btn btn-secondary" href={SITE_CONFIG.smsUrl} target="_blank" rel="noopener noreferrer" data-cta="sms_click">문자 상담</a>
         <a class="btn btn-secondary" href={withBase('/guides/')}>실무 가이드</a>
-        <a class="btn btn-kakao-outline" href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer" data-cta="kakao_chat_click">카카오톡 상담</a>
       </div>
     </div>
   </section>

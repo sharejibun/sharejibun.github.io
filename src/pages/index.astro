@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SoloSaleModules from '@/components/SoloSaleModules.astro';
 import InheritTaxModules from '@/components/InheritTaxModules.astro';
-import ConsultForm from '@/components/ConsultForm.astro';
+import DirectConsult from '@/components/DirectConsult.astro';
 import { SITE_CONFIG, withBase } from '@/config/site';
 import { GUIDE_ARTICLES } from '@/data/guides';
 
@@ -37,7 +37,7 @@ const processSteps = [
   {
     num: 'STEP 01',
     title: '접수',
-    desc: '2단계 간편 접수, 전화 또는 카카오톡 1:1 상담으로 기본 정보를 전달합니다.',
+    desc: '카카오톡 1:1 또는 문자 상담으로 기본 물건 정보를 전달합니다.',
   },
   {
     num: 'STEP 02',
@@ -79,8 +79,8 @@ const faqs = [
     a: '상속으로 취득한 공동상속주택 소수지분 양도는 일반과세 취지로 해석되나, 상속 후 다른 상속인 지분을 매매로 추가 취득한 부분(사전-2020-법규재산-0566)이나 최다 지분자 역전 여부에 따라 결과가 달라집니다. 계약 전 세무사 확인이 필수입니다.',
   },
   {
-    q: '상담 폼에 입력한 정보는 어떻게 처리되나요?',
-    a: '접수하신 정보는 Cloudflare Workers 및 D1 보안 저장소를 통해 담당자 알림 메일로 전달되며, 1차 검토와 회신 목적 외에는 사용하지 않습니다. 주민등록번호·계좌번호·신용정보는 입력하지 마세요.',
+    q: '상담 시 전달한 정보는 웹사이트 서버에 저장되나요?',
+    a: '저장되지 않습니다. 본 웹사이트에는 입력 폼이나 저장 DB가 없으며, 카카오톡 오픈채팅 또는 문자 상담으로 직접 전달하신 내용만 1차 검토 및 회신에 활용됩니다. 주민등록번호·계좌번호·신용정보는 기재하지 마세요.',
   },
 ];
 
@@ -117,14 +117,8 @@ const faqSchema: Record<string, unknown> = {
           정리했습니다. 중개·여신 알선이 아닌 자체 자금 직접 매입 가능 여부를 비공개로 안내해 드립니다.
         </p>
         <div class="hero-cta-row">
-          <a class="btn btn-primary btn-lg" href="#consult" data-cta="hero_consult_click">
-            무료 1차 검토 접수
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 5l7 7-7 7" />
-            </svg>
-          </a>
           <a
-            class="btn btn-kakao-outline btn-lg"
+            class="btn btn-primary btn-lg"
             href={SITE_CONFIG.kakaoUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -134,6 +128,19 @@ const faqSchema: Record<string, unknown> = {
               <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
             </svg>
             카카오톡 1:1 비밀상담
+          </a>
+          <a
+            class="btn btn-secondary btn-lg"
+            href={SITE_CONFIG.smsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="sms_click"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-10 6L2 7" />
+            </svg>
+            문자 상담 바로가기
           </a>
         </div>
         <div class="hero-notes">
@@ -330,8 +337,8 @@ const faqSchema: Record<string, unknown> = {
   <!-- 05. Site 3 Tax & Inheritance -->
   <InheritTaxModules />
 
-  <!-- 06. 2-Step Lightweight Consultation Form -->
-  <ConsultForm sourceTag="통합랜딩-메인" />
+  <!-- 06. Direct Consultation Channels (Kakao + SMS only) -->
+  <DirectConsult />
 
   <!-- 07. Editorial Guides List -->
   <section class="section" id="guides">

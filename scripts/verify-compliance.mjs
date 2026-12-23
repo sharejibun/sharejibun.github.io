@@ -4,15 +4,17 @@ import { join, relative } from 'node:path';
 
 const distDir = join(process.cwd(), 'dist');
 const ALLOWED_KAKAO = 'https://open.kakao.com/o/sS7gZG2i';
+const ALLOWED_SMS = 'https://blogsms.net/jigun';
 const BANNED_REGEXES = [
   { label: '대출', re: /대출/g },
   { label: '급전', re: /급전/g },
   { label: '융자', re: /융자/g },
   { label: '최고가 보장/최고가', re: /최고가/g },
   { label: '100% 당일/당일 현금화', re: /100%\s*당일|당일\s*현금화|무조건\s*100%/g },
-  { label: '과장·AI 번역투(혁신적/완벽 해결/고민 끝)', re: /혁신적|완벽\s*해결|고민\s*끝/g },
+  { label: '과장·AI 번역투', re: /혁신적|완벽\s*해결|고민\s*끝/g },
   { label: '시세대로 매입', re: /시세대로\s*매입/g },
   { label: '구 브랜드명(제이옥션)', re: /제이옥션/g },
+  { label: '제거된 전화/폼/Worker 참조', re: /1688-0976|tel:1688|jauction-lead-api|Cloudflare\s*D1|company_website/gi },
   { label: '장식 이모지', re: /[✓✅🔥💡📞👉⭐🎯🚀✨🎉💯]/g },
 ];
 
@@ -55,7 +57,6 @@ const htmlFiles = allFiles.filter((f) => {
 });
 const cssFiles = allFiles.filter((f) => f.endsWith('.css'));
 
-// Anti-AI CSS slop gate
 for (const cssFile of cssFiles) {
   const rel = relative(distDir, cssFile).replaceAll('\\', '/');
   const css = await readFile(cssFile, 'utf8');
@@ -111,48 +112,33 @@ for (const file of htmlFiles) {
     }
   }
 
-  for (const must of ['공유지분매입센터', '1688-0976', '직접 매입', '대부업', ALLOWED_KAKAO, 'Pretendard', 'data-cta']) {
+  for (const must of ['공유지분매입센터', '직접 매입', '대부업', ALLOWED_KAKAO, ALLOWED_SMS, 'Pretendard', 'data-cta']) {
     if (!html.includes(must)) {
       errors.push(`[${rel}] Missing required token: ${must}`);
     }
   }
 
-  // Ensure single H1
   const h1Count = (html.match(/<h1[\s>]/gi) || []).length;
   if (h1Count !== 1) errors.push(`[${rel}] Expected exactly 1 <h1>, found ${h1Count}.`);
 
-  // Ensure single Kakao URL
   const kakaoMatches = html.match(/https?:\/\/open\.kakao\.com\/[^\s"'<>)]+/g) || [];
   for (const url of kakaoMatches) {
     if (url !== ALLOWED_KAKAO) errors.push(`[${rel}] Unauthorized Kakao URL: ${url}`);
   }
 
-  // Footer checks
   const footerMatch = html.match(/<footer[\s\S]*?<\/footer>/i);
   if (!footerMatch) {
     errors.push(`[${rel}] Missing <footer>.`);
   } else {
     const footer = footerMatch[0];
-    if (/jiggyj744-ctrl\.github\.io/i.test(footer)) {
-      errors.push(`[${rel}] Cross-site link found in footer.`);
-    }
+    if (/jiggyj744-ctrl\.github\.io/i.test(footer)) errors.push(`[${rel}] Cross-site link in footer.`);
     const footerHrefs = [...footer.matchAll(/href="([^"]+)"/gi)].map((m) => m[1]);
     for (const href of footerHrefs) {
-      if (/^https?:\/\//i.test(href) && href !== ALLOWED_KAKAO) {
+      if (/^https?:\/\//i.test(href) && href !== ALLOWED_KAKAO && href !== ALLOWED_SMS) {
         errors.push(`[${rel}] Disallowed external link in footer: ${href}`);
       }
     }
-    if (!footer.includes('개인정보처리방침')) {
-      errors.push(`[${rel}] Footer missing privacy policy link.`);
-    }
-  }
-
-  // Privacy consent must default unchecked
-  if (html.includes('id="privacyConsent"')) {
-    const tag = html.match(/<input[^>]*id="privacyConsent"[^>]*>/i);
-    if (!tag || /\bchecked\b/i.test(tag[0])) {
-      errors.push(`[${rel}] privacyConsent must NOT be pre-checked.`);
-    }
+    if (!footer.includes('개인정보처리방침')) errors.push(`[${rel}] Footer missing privacy link.`);
   }
 
   if (!rel.endsWith('404.html')) {
@@ -177,12 +163,12 @@ for (const file of htmlFiles) {
 }
 
 if (errors.length > 0) {
-  console.error('\nANTI-AI & COMPLIANCE VERIFICATION FAILED:');
+  console.error('\nVERIFICATION FAILED:');
   for (const e of errors) console.error(' - ' + e);
   process.exit(1);
 }
 
-console.log('ANTI-AI & COMPLIANCE VERIFICATION PASSED:');
+console.log('VERIFICATION PASSED (2-CHANNEL KAKAO + SMS ONLY):');
 console.log(` - HTML files verified: ${htmlFiles.length}`);
 console.log(` - CSS files verified (0 gradient/blur/bounce): ${cssFiles.length}`);
 console.log(` - Banned patterns checked: ${BANNED_REGEXES.length}`);
