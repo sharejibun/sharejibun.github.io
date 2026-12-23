@@ -177,16 +177,6 @@ textarea {
   gap: 8px;
 }
 
-@media (min-width: 960px) {
-  .desktop-nav,
-  .header-actions {
-    display: flex;
-  }
-  .nav-toggle {
-    display: none;
-  }
-}
-
 .nav-toggle {
   display: inline-flex;
   align-items: center;
@@ -202,6 +192,16 @@ textarea {
 
 .nav-toggle svg {
   pointer-events: none;
+}
+
+@media (min-width: 960px) {
+  .desktop-nav,
+  .header-actions {
+    display: flex;
+  }
+  .nav-toggle {
+    display: none;
+  }
 }
 
 .mobile-nav-drawer {
@@ -413,9 +413,10 @@ textarea {
   border: 1px solid rgba(213, 178, 122, 0.42);
   background: rgba(213, 178, 122, 0.11);
   color: var(--gold-light);
-  font-size: 0.82rem;
+  font-size: clamp(0.73rem, 2.2vw, 0.82rem);
   font-weight: 700;
   margin-bottom: 18px;
+  max-width: 100%;
 }
 
 .hero h1 {
@@ -777,9 +778,16 @@ tbody tr:nth-child(even) {
 }
 
 .wizard-progress {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 24px;
+}
+
+@media (min-width: 680px) {
+  .wizard-progress {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .progress-pill {
