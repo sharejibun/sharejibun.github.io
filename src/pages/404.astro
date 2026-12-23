@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE_CONFIG, withBase } from '@/config/site';
+---
+
+<BaseLayout
+  title={`페이지를 찾을 수 없습니다 | ${SITE_CONFIG.companyName}`}
+  description="요청하신 페이지가 존재하지 않습니다. 공유지분 단독매도·상속·토지·임야 안내 및 30초 적격 자가진단으로 이동해 주세요."
+  ogImage="/og/default.png"
+  canonicalPath="/404.html"
+  noIndex={true}
+  breadcrumbs={[{ name: '홈', path: '/' }]}
+>
+  <section class="section">
+    <div class="container" style="max-width:680px; text-align:center;">
+      <span class="eyebrow">HTTP 404</span>
+      <h1 class="section-title">요청하신 페이지를 찾을 수 없습니다</h1>
+      <p class="section-desc" style="margin-bottom:28px;">
+        주소가 변경되었거나 존재하지 않는 경로입니다. 아래 버튼으로 주요 안내 페이지에 바로 이동하실 수 있습니다.
+      </p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+        <a class="btn btn-primary btn-lg" href={withBase('/')}>메인 랜딩으로 이동</a>
+        <a class="btn btn-outline-dark btn-lg" href={withBase('/#diagnosis')}>30초 적격 자가진단</a>
+        <a class="btn btn-kakao btn-lg" href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer">카톡 상담</a>
+        <a class="btn btn-outline-dark btn-lg" href={withBase('/guides/')}>실무 가이드</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

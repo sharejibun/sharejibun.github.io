@@ -1,0 +1,103 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import MobileStickyBar from '@/components/MobileStickyBar.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import { SITE_CONFIG, absoluteUrl, withBase } from '@/config/site';
+
+interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonicalPath?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  extraSchemas?: Record<string, unknown>[];
+  noIndex?: boolean;
+}
+
+const {
+  title = SITE_CONFIG.siteTitle,
+  description = SITE_CONFIG.siteDescription,
+  ogImage = '/og/default.png',
+  canonicalPath = Astro.url.pathname,
+  breadcrumbs = [{ name: '홈', path: '/' }],
+  extraSchemas = [],
+  noIndex = false,
+} = Astro.props;
+
+const canonicalUrl = absoluteUrl(canonicalPath);
+const ogImageUrl = absoluteUrl(ogImage);
+
+const orgSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+  name: SITE_CONFIG.companyName,
+  url: `${SITE_CONFIG.siteUrl}/`,
+  telephone: SITE_CONFIG.phoneDisplay,
+  description: SITE_CONFIG.disclaimerShort,
+  sameAs: [SITE_CONFIG.kakaoUrl],
+};
+
+const breadcrumbSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((crumb, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: crumb.name,
+    item: absoluteUrl(crumb.path),
+  })),
+};
+
+const schemas = [orgSchema, breadcrumbSchema, ...extraSchemas];
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noIndex ? (
+      <meta name="robots" content="noindex,follow" />
+    ) : (
+      <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+    )}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_CONFIG.companyName} 실무 가이드 RSS`} href={absoluteUrl('/rss.xml')} />
+    <meta name="theme-color" content="#0F2A24" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content={SITE_CONFIG.companyName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <JsonLd data={schemas} />
+  </head>
+  <body>
+    <Header />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <MobileStickyBar />
+  </body>
+</html>

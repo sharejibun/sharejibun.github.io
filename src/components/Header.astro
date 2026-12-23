@@ -1,0 +1,105 @@
+---
+import { SITE_CONFIG, withBase } from '@/config/site';
+
+const navItems = [
+  { label: '단독매도', href: withBase('/#solo-sale') },
+  { label: '상속·토지 세무', href: withBase('/#inherit-tax') },
+  { label: '30초 진단', href: withBase('/#diagnosis') },
+  { label: '실무 가이드', href: withBase('/guides/') },
+  { label: 'FAQ', href: withBase('/#faq') },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href={withBase('/')} aria-label="주식회사 제이옥션 홈">
+      <img class="brand-mark" src={withBase('/favicon.svg')} alt="" width="30" height="30" />
+      <span>
+        {SITE_CONFIG.companyName}
+        <span class="brand-sub">단독매도 · 상속지분 직접 매입</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="주요 메뉴">
+      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-sm btn-outline-light" href={SITE_CONFIG.phoneHref} aria-label={`전화 상담 ${SITE_CONFIG.phoneDisplay}`}>
+        {SITE_CONFIG.phoneDisplay}
+      </a>
+      <a class="btn btn-sm btn-kakao" href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer">
+        카톡 상담
+      </a>
+    </div>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      id="navToggle"
+      aria-label="메뉴 열기"
+      aria-controls="mobileNav"
+      aria-expanded="false"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav-drawer" id="mobileNav" hidden>
+  <nav aria-label="모바일 메뉴">
+    <ul>
+      {navItems.map((item) => (
+        <li><a href={item.href} data-mobile-nav-link>{item.label}</a></li>
+      ))}
+      <li><a href={withBase('/privacy/')} data-mobile-nav-link>개인정보처리방침</a></li>
+    </ul>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <a class="btn btn-outline-light" href={SITE_CONFIG.phoneHref} aria-label={`전화 상담 ${SITE_CONFIG.phoneDisplay}`}>
+        전화 {SITE_CONFIG.phoneDisplay}
+      </a>
+      <a class="btn btn-kakao" href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer">
+        오픈채팅 상담
+      </a>
+    </div>
+  </nav>
+</div>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('navToggle');
+    const drawer = document.getElementById('mobileNav');
+    if (!toggle || !drawer) return;
+
+    const setOpen = (open) => {
+      drawer.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    };
+
+    toggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      setOpen(drawer.hidden);
+    });
+
+    drawer.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (event.target && event.target.closest && event.target.closest('[data-mobile-nav-link]')) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener('click', () => {
+      if (!drawer.hidden) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !drawer.hidden) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  })();
+</script>

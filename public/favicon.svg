@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="주식회사 제이옥션">
+  <rect width="64" height="64" rx="14" fill="#0F2A24"/>
+  <rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#C8A46B" stroke-width="1.5" opacity="0.55"/>
+  <path d="M19 43V25l13-7 13 7v18" fill="none" stroke="#F4EFE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 18v25" stroke="#C8A46B" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M32 30l13 6" stroke="#C8A46B" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="25.5" cy="34" r="2.2" fill="#F4EFE6"/>
+</svg>

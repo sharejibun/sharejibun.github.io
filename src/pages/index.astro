@@ -1,0 +1,169 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import SoloSaleModules from '@/components/SoloSaleModules.astro';
+import InheritTaxModules from '@/components/InheritTaxModules.astro';
+import EligibilityWizard from '@/components/EligibilityWizard.astro';
+import { SITE_CONFIG, withBase } from '@/config/site';
+import { GUIDE_ARTICLES } from '@/data/guides';
+
+const faqs = [
+  {
+    q: '다른 공유자에게 알리지 않고 내 지분만 팔 수 있나요?',
+    a: '합유·총유나 등기된 불분할·처분제한 특약, 사해행위(민법 제406조) 사유가 없는 일반 공유부동산이라면 민법 제263조에 따라 본인 지분만 단독 매도할 수 있습니다. 주식회사 제이옥션은 타 공유자 미연락 원칙을 지킵니다.',
+  },
+  {
+    q: '법인에 팔면 시세 그대로 받을 수 있나요?',
+    a: '아닙니다. 직접 매입 법인은 추후 협상·보유·분쟁·명도 리스크와 비용을 모두 부담하므로 시세 전액이 아닌 할인 매입으로 산정합니다. 타 공유자 협의가 가능하다면 우선 제안을 먼저 검토하시는 것이 유리합니다.',
+  },
+  {
+    q: '기획부동산 지분쪼개기나 종중 땅도 매입하나요?',
+    a: '매입하지 않습니다. 종중 총유(민법 제275~277조) 부동산은 개인 지분 자체가 없으며, 기획부동산 세분화 물건·농취증 미발급/불법전용 농지·극단적 맹지·토지거래허가구역 물건도 일괄 매입 제외 대상입니다.',
+  },
+  {
+    q: '2026년 5월 10일 이후 상속 소수지분을 팔면 무조건 중과되나요?',
+    a: '상속으로 취득한 공동상속주택 소수지분 양도는 일반과세 취지로 해석되나, 상속 후 다른 상속인의 지분을 매매로 추가 취득한 부분(사전-2020-법규재산-0566)이나 최다 지분자 역전 여부에 따라 결과가 달라집니다. 계약 전 세무사 확인이 필수입니다.',
+  },
+  {
+    q: '30초 자가진단에 입력한 정보는 서버에 저장되나요?',
+    a: '저장되지 않습니다. 본 웹사이트는 정적 페이지로 운영되며, 입력 내용은 고객 브라우저에서 요약 텍스트로 복사된 뒤 단일 공식 카카오톡 오픈채팅으로 이동할 때 고객이 직접 붙여넣는 구조입니다.',
+  },
+];
+---
+
+<BaseLayout
+  title={SITE_CONFIG.siteTitle}
+  description={SITE_CONFIG.siteDescription}
+  ogImage="/og/default.png"
+  canonicalPath="/"
+  breadcrumbs={[{ name: '홈', path: '/' }]}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-kicker">주식회사 제이옥션 · 자체 자금 직접 매입 (비중개 · 비대부)</div>
+        <h1>
+          공유자 동의 없는 <span class="accent">단독매도</span>부터<br />
+          <span class="accent">상속·토지·임야</span> 소수지분까지
+        </h1>
+        <p class="hero-lead">
+          민법 제263조 단독처분·비밀보장 실무 기준과 2026년 5월 10일 이후 공동상속주택·토지·임야 세무 요약을
+          한 페이지에 정리했습니다. 매입 불가 사유와 할인 매입 구조를 투명하게 확인한 뒤 30초 무료 자가진단으로 검토받으세요.
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary btn-lg" href="#diagnosis">30초 적격 자가진단 시작</a>
+          <a class="btn btn-kakao btn-lg" href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer">
+            카카오톡 오픈채팅 상담
+          </a>
+          <a class="btn btn-outline-light btn-lg" href={SITE_CONFIG.phoneHref} aria-label={`전화 상담 ${SITE_CONFIG.phoneDisplay}`}>
+            전화 {SITE_CONFIG.phoneDisplay}
+          </a>
+        </div>
+        <div class="hero-trust-strip">
+          <span>✓ 타 공유자 미연락 비밀보장</span>
+          <span>✓ 문자·카톡 우선 비대면 검토</span>
+          <span>✓ 기획부동산·사해행위·상속 사냥 배제</span>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="상황별 바로가기">
+        <h2>내 상황에 맞는 영역 바로 확인</h2>
+        <div class="path-cards">
+          <a class="path-card" href="#solo-sale">
+            <span class="path-card-tag">SITE 2 통합 영역 · 민법 제263조</span>
+            <strong>공유자 동의 없는 단독매도 · 비밀보장 →</strong>
+            <p>가능 vs 동의 필요 비교표, 5대 매입 제외 필터, 30일 실거래가 신고·4단계 절차, 3대 현실 대안 비교</p>
+          </a>
+          <a class="path-card" href="#inherit-tax">
+            <span class="path-card-tag">SITE 3 통합 영역 · 2026.5.10 이후 세무</span>
+            <strong>상속지분 · 토지 · 임야 소수지분 적격성 →</strong>
+            <p>취득세·양도세·종부세 별도 판정, 비사업용(+10%p) 제외 3축, 4대 불가 필터, 협의 대안 우선 가이드</p>
+          </a>
+          <a class="path-card" href="#diagnosis">
+            <span class="path-card-tag">서버 미저장 · 2단계 간편 연결</span>
+            <strong>30초 적격 자가진단 &amp; 오픈채팅 직행 →</strong>
+            <p>기획부동산·종중 즉시 필터링, 주민등록번호 차단 가드, 개인정보 4대 고지 동의 후 요약 자동 복사</p>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Key summary ribbon -->
+  <section style="padding:26px 0 34px;">
+    <div class="container">
+      <div class="kpi-strip">
+        <div class="kpi-item">
+          <strong>민법 제263조</strong>
+          <span>일반 공유지분 단독 매도 근거</span>
+        </div>
+        <div class="kpi-item">
+          <strong>계약일 +30일</strong>
+          <span>실거래가 신고 기한 (법 제3조)</span>
+        </div>
+        <div class="kpi-item">
+          <strong>2026.05.10 이후</strong>
+          <span>중과 유예 종료 기준 세무 요약</span>
+        </div>
+        <div class="kpi-item">
+          <strong>1688-0976</strong>
+          <span>직접 매입 · 비중개 · 비대부 상담</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Site 2 Module -->
+  <SoloSaleModules />
+
+  <!-- Site 3 Module -->
+  <InheritTaxModules />
+
+  <!-- Interactive 30s Diagnostic + 2-Step Form -->
+  <EligibilityWizard sourceTag="통합랜딩-메인" />
+
+  <!-- Core Practical Guides Hub -->
+  <section class="section" id="guides">
+    <div class="container">
+      <div class="section-head" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:14px; max-width:none;">
+        <div>
+          <span class="eyebrow">실무 가이드 아카이브</span>
+          <h2 class="section-title" style="margin-bottom:6px;">단독매도 · 상속 · 토지 핵심 실무 글 6선</h2>
+          <p class="section-desc">검색용 중복 치환 글 없이 실제 계약·세무·등기 판단에 필요한 법령 기준만 담았습니다.</p>
+        </div>
+        <a class="btn btn-outline-dark" href={withBase('/guides/')}>전체 가이드 보기 →</a>
+      </div>
+
+      <div class="grid-3">
+        {GUIDE_ARTICLES.map((article) => (
+          <a class="card guide-card" href={withBase(`/guides/${article.slug}/`)}>
+            <span class={`badge ${article.category === '단독매도·비밀보장' ? 'badge-ok' : 'badge-gold'}`}>
+              {article.category}
+            </span>
+            <h3>{article.title}</h3>
+            <p>{article.description}</p>
+            <div class="guide-meta">자세히 읽기 →</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container" style="max-width:860px;">
+      <div class="section-head">
+        <span class="eyebrow">자주 묻는 질문</span>
+        <h2 class="section-title">검토 전 가장 많이 확인하시는 5가지</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <div class="faq-body">{item.a}</div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

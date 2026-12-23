@@ -1,0 +1,11 @@
+User-agent: Yeti
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://sharejibun.github.io/sitemap.xml
+Sitemap: https://sharejibun.github.io/sitemap-index.xml

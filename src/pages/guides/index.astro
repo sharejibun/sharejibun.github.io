@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { GUIDE_ARTICLES } from '@/data/guides';
+import { SITE_CONFIG, withBase } from '@/config/site';
+---
+
+<BaseLayout
+  title={`실무 가이드 | ${SITE_CONFIG.companyName}`}
+  description="공유자 동의 없는 단독매도(민법 제263조), 비밀보장 절차, 2026년 5월 10일 이후 공동상속주택·토지·임야 소수지분 세무와 매입 불가 필터 실무 가이드 모음."
+  ogImage="/og/default.png"
+  canonicalPath="/guides/"
+  breadcrumbs={[
+    { name: '홈', path: '/' },
+    { name: '실무 가이드', path: '/guides/' },
+  ]}
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href={withBase('/')}>홈</a><span>/</span><span>실무 가이드</span>
+      </nav>
+      <div class="section-head">
+        <span class="eyebrow">고유 실무 콘텐츠</span>
+        <h1 class="section-title">단독매도 · 상속지분 · 토지·임야 실무 가이드</h1>
+        <p class="section-desc">
+          법령 조문과 국세청 해석, 등기예규를 기준으로 꼭 확인해야 할 핵심 쟁점만 정리했습니다.
+        </p>
+      </div>
+      <div class="grid-3">
+        {GUIDE_ARTICLES.map((article) => (
+          <a class="card guide-card" href={withBase(`/guides/${article.slug}/`)}>
+            <span class={`badge ${article.category === '단독매도·비밀보장' ? 'badge-ok' : 'badge-gold'}`}>
+              {article.category}
+            </span>
+            <h3>{article.title}</h3>
+            <p>{article.description}</p>
+            <div class="guide-meta">{article.pubDate} · 읽기 →</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
