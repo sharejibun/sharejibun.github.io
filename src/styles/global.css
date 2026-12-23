@@ -99,6 +99,10 @@ svg {
   max-width: 100%;
 }
 
+img {
+  height: auto;
+}
+
 button,
 input,
 select,
@@ -705,7 +709,8 @@ textarea {
 }
 
 .editorial-figure img,
-.visual-plate img {
+.visual-plate img,
+.visual-plate-top img {
   width: 100%;
   height: auto;
   border: 1px solid var(--line-strong);
