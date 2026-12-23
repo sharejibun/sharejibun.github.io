@@ -14,11 +14,11 @@ export const SITE_CONFIG = {
   kakaoUrl: 'https://open.kakao.com/o/sS7gZG2i',
 
   /**
-   * 폼 백엔드 엔드포인트 (선택 연동)
-   * - 현재는 서버 미저장(브라우저 요약 자동 복사 + 카카오톡 오픈채팅 전달) 방식으로 오류 없이 동작합니다.
-   * - Formspree / Web3Forms / Google Apps Script / Cloudflare Worker 연동 시 아래 URL을 채우세요.
+   * 기존 jiggyj744-ctrl.github.io 와 동일한 Cloudflare Worker + D1 + 이메일 알림 파이프라인
+   * (주의: Cloudflare Dashboard > jauction-lead-api > ALLOWED_ORIGINS 에
+   *  https://sharejibun.github.io 추가 필요)
    */
-  formEndpoint: '',
+  formEndpoint: 'https://jauction-lead-api.jiggyj.workers.dev/lead',
 
   /**
    * 전환 추적 ID (선택 입력)
@@ -48,12 +48,12 @@ export const SITE_CONFIG = {
     {
       label: '수집 항목',
       value:
-        '[필수] 연락처, 부동산 주소(지번/단지명) 또는 사건번호, 물건/상황 유형 / [선택] 보유 지분율, 연락 희망 방식, 간단 메모 (주민등록번호·계좌번호·신용정보 입력 금지)',
+        '[필수] 연락처, 부동산 주소(지번/단지명) 또는 사건번호, 물건/상황 유형 / [선택] 성함(또는 별칭), 보유 지분율, 연락 희망 방식, 간단 메모 / [자동 수집] 접속 유입 주소, 단방향 암호화 IP 해시, 브라우저 정보 (주민등록번호·계좌번호·신용정보 입력 금지)',
     },
     {
       label: '보유 및 이용 기간',
       value:
-        '웹사이트 서버에는 별도 저장하지 않고 브라우저 내 요약 생성·복사로만 처리됩니다. 카카오톡 오픈채팅·전화 상담으로 전달된 내역은 접수일로부터 1년 또는 상담 종료·파기 요청 시 지체 없이 파기합니다.',
+        'Cloudflare D1 보안 저장소 및 상담 메일함에 접수일로부터 1년 보관하거나, 상담 종료·파기 요청 시 지체 없이 파기합니다.',
     },
     {
       label: '동의 거부 권리 및 불이익',

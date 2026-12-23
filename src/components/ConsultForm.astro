@@ -106,6 +106,23 @@ const { sourceTag = '통합랜딩-메인' } = Astro.props;
 
           <!-- Step 2: Optional + Privacy Consent -->
           <div class="form-panel" id="formStep2" hidden>
+            <!-- Bot honeypot (jauction-lead-api 규격) -->
+            <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+              <label for="companyWebsite">Website</label>
+              <input id="companyWebsite" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="applicantNameInput">성함 또는 별칭 (선택)</label>
+              <input
+                id="applicantNameInput"
+                name="name"
+                type="text"
+                placeholder="미입력 시 '비공개 고객'으로 접수됩니다"
+                maxlength="40"
+              />
+            </div>
+
             <div class="field">
               <label for="shareRatioInput">보유 지분율 (선택)</label>
               <input
@@ -165,7 +182,7 @@ const { sourceTag = '통합랜딩-메인' } = Astro.props;
             <div class="form-actions">
               <button type="button" class="btn btn-secondary" id="backToStep1Btn">이전 단계</button>
               <button type="submit" class="btn btn-primary btn-lg" id="submitFormBtn">
-                검토 요청 요약 생성 및 카톡 연결
+                1차 검토 접수하기
               </button>
             </div>
           </div>
@@ -212,6 +229,8 @@ const { sourceTag = '통합랜딩-메인' } = Astro.props;
     const phoneInput = document.getElementById('phoneInput');
     const addressInput = document.getElementById('addressInput');
     const assetTypeValue = document.getElementById('assetTypeValue');
+    const applicantNameInput = document.getElementById('applicantNameInput');
+    const companyWebsiteInput = document.getElementById('companyWebsite');
     const shareRatioInput = document.getElementById('shareRatioInput');
     const contactPrefValue = document.getElementById('contactPrefValue');
     const memoInput = document.getElementById('memoInput');
@@ -346,6 +365,8 @@ const { sourceTag = '통합랜딩-메인' } = Astro.props;
 
     let lastSummary = '';
 
+    const submitBtn = document.getElementById('submitFormBtn');
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       clearErr(step2Error);
@@ -353,11 +374,12 @@ const { sourceTag = '통합랜딩-메인' } = Astro.props;
       const phone = phoneInput.value.trim();
       const addr = addressInput.value.trim();
       const asset = assetTypeValue.value.trim();
+      const applicantName = (applicantNameInput && applicantNameInput.value.trim()) || '비공개 고객';
       const shareRatio = shareRatioInput.value.trim();
       const contactPref = contactPrefValue.value.trim() || '문자 우선';
       const memo = memoInput.value.trim();
 
-      if (hasSensitive(phone, addr, shareRatio, memo)) {
+      if (hasSensitive(phone, addr, applicantName, shareRatio, memo)) {
         showErr(step2Error, '주민등록번호 또는 카드·민감번호 패턴이 감지되었습니다. 해당 내용을 삭제해 주세요.');
         return;
       }
@@ -367,17 +389,26 @@ const { sourceTag = '통합랜딩-메인' } = Astro.props;
       }
 
       const payload = {
-        source: SOURCE_TAG,
+        name: applicantName,
         phone,
-        address: addr,
-        assetType: asset,
-        shareRatio: shareRatio || '미기재',
-        contactPref,
-        memo: memo || '',
+        email: '',
+        type: asset,
+        case_or_address: addr,
+        share: shareRatio,
+        owners: '',
+        status: contactPref,
+        message: `[공유지분매입센터 / ${SOURCE_TAG}]${memo ? ' ' + memo : ''}`,
+        privacy_agree: true,
+        source: window.location.href,
+        company_website: (companyWebsiteInput && companyWebsiteInput.value) || '',
       };
 
-      // Optional backend POST (only runs when FORM_ENDPOINT is configured in src/config/site.ts)
+      submitBtn.disabled = true;
+      submitBtn.textContent = '접수 전송 중...';
+
       let remoteSaved = false;
+      let leadId = null;
+      let remoteError = '';
       if (FORM_ENDPOINT) {
         try {
           const res = await fetch(FORM_ENDPOINT, {
@@ -385,15 +416,25 @@ const { sourceTag = '통합랜딩-메인' } = Astro.props;
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
           });
-          remoteSaved = res.ok;
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data && data.ok) {
+            remoteSaved = true;
+            leadId = data.id || null;
+          } else {
+            remoteError = (data && data.error) || `HTTP_${res.status}`;
+          }
         } catch {
-          remoteSaved = false;
+          remoteError = 'network_or_cors';
         }
       }
 
+      submitBtn.disabled = false;
+      submitBtn.textContent = '1차 검토 접수하기';
+
       lastSummary = [
-        `[공유지분매입센터 1차 검토 요청]`,
+        `[공유지분매입센터 1차 검토 요청${leadId ? ` #${leadId}` : ''}]`,
         `- 유입 경로: ${SOURCE_TAG}`,
+        `- 성함/별칭: ${applicantName}`,
         `- 물건/상황 유형: ${asset}`,
         `- 주소/사건번호: ${addr}`,
         `- 연락처: ${phone} (${contactPref})`,
@@ -406,16 +447,19 @@ const { sourceTag = '통합랜딩-메인' } = Astro.props;
 
       summaryPreview.textContent = lastSummary;
       const copied = await copySafe(lastSummary);
-      track('form_submit', { asset_type: asset, contact_pref: contactPref, remote_saved: remoteSaved });
+      track('form_submit', { asset_type: asset, contact_pref: contactPref, remote_saved: remoteSaved, remote_error: remoteError });
 
-      doneMessage.textContent = copied
-        ? '접수 요약이 클립보드에 자동 복사되었습니다. 카카오톡 1:1 상담창에 붙여넣어 보내주시면 순차 회신드립니다.'
-        : '접수 요약이 생성되었습니다. "요약 다시 복사" 버튼을 눌러 복사한 뒤 카카오톡 1:1 상담창에 보내주세요.';
+      if (remoteSaved) {
+        doneMessage.className = 'msg-bar msg-ok';
+        doneMessage.textContent = `검토 접수가 완료되었습니다${leadId ? ` (접수번호 #${leadId})` : ''}. 담당자 메일 알림이 발송되었으며, 빠른 안내를 원하시면 카카오톡 1:1 상담도 이어서 이용하실 수 있습니다.`;
+      } else {
+        doneMessage.className = 'msg-bar msg-ok';
+        doneMessage.textContent = copied
+          ? '온라인 자동 전송이 일시 제한되어 입력 요약을 클립보드에 복사했습니다. 아래 카카오톡 1:1 상담창에 붙여넣어 보내주시면 즉시 확인하겠습니다.'
+          : '온라인 자동 전송이 일시 제한되었습니다. "요약 다시 복사" 버튼을 눌러 복사한 뒤 카카오톡 1:1 상담창에 보내주세요.';
+      }
 
       setStep(3);
-      if (copied) {
-        window.open(KAKAO_URL, '_blank', 'noopener,noreferrer');
-      }
     });
 
     document.getElementById('reCopyBtn').addEventListener('click', async () => {
