@@ -154,8 +154,15 @@ for (const file of htmlFiles) {
     }
   }
 
-  if (rel === 'index.html' && !/"@type"\s*:\s*"FAQPage"/i.test(html)) {
-    errors.push(`[${rel}] Missing FAQPage JSON-LD.`);
+  if (rel === 'index.html') {
+    if (!/"@type"\s*:\s*"FAQPage"/i.test(html)) {
+      errors.push(`[${rel}] Missing FAQPage JSON-LD.`);
+    }
+    for (const leak of ['매도 전 3대 현실 대안', '리스크 할인 구조 안내', '우선 제안을 먼저', '최후 대안으로']) {
+      if (html.includes(leak)) {
+        errors.push(`[${rel}] Removed reverse-selling phrase detected: ${leak}`);
+      }
+    }
   }
   if (rel.startsWith('guides/') && rel !== 'guides/index.html' && !/"@type"\s*:\s*"Article"/i.test(html)) {
     errors.push(`[${rel}] Missing Article JSON-LD.`);

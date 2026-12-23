@@ -80,9 +80,9 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   {
     slug: 'three-options-before-share-sale',
     category: '단독매도·비밀보장',
-    title: '공유지분 매도 전 3대 현실 대안 비교: 협의·분할소송·법인 할인 매입',
+    title: '연락 두절·협의 거절 시 지분 단독 매도 판단 기준: 보유 지속 vs 비공개 정리',
     description:
-      '공유지분을 처분하기 전에 반드시 비교해야 할 타 공유자 우선 제안, 공유물분할소송, 전문 법인 직접 매입의 비용·기간·수령액 차이를 투명하게 공개합니다.',
+      '타 공유자와 연락이 끊겼거나 합의가 어려울 때 장기 보유·소송·비공개 직접 매도의 소요 기간과 세금·감정 소모 차이를 정리했습니다.',
     pubDate: '2026-12-23',
     ogImage: '/og/solo-sale.png',
     keywords: ['공유지분 할인 매입', '공유물분할소송 기간', '공유지분 처분 대안'],
