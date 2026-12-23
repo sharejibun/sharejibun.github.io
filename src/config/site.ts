@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
-  companyName: '주식회사 제이옥션',
-  brandShort: '제이옥션 지분매입',
-  siteTitle: '공유지분 단독매도·상속·토지·임야 소수지분 직접 매입 | 주식회사 제이옥션',
+  companyName: '공유지분매입센터',
+  brandShort: '공유지분매입센터',
+  siteTitle: '공유지분 단독매도·상속·토지·임야 소수지분 직접 매입 | 공유지분매입센터',
   siteDescription:
     '공유자 동의 없는 단독매도(민법 제263조)·비밀보장 절차와 2026년 5월 10일 이후 공동상속주택·토지·임야 소수지분 세무·적격성 기준을 한눈에 확인하고 30초 무료 자가진단으로 오픈채팅 검토를 받아보세요.',
   siteUrl: (import.meta.env.SITE || 'https://sharejibun.github.io').replace(/\/$/, ''),
@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   kakaoUrl: 'https://open.kakao.com/o/sS7gZG2i',
   taxReferenceDate: '2026년 5월 10일',
   disclaimerShort:
-    '주식회사 제이옥션은 자체 자금으로 공유지분을 직접 매입하는 법인이며, 공인중개사·중개업소 및 대부업·알선·금융기관이 아닙니다.',
+    '공유지분매입센터는 자체 자금으로 공유지분을 직접 매입하며, 공인중개사·중개업소 및 대부업·알선·금융기관이 아닙니다.',
   disclaimerTax:
     '본 페이지의 세무·법령 요약은 일반 정보 제공 목적이며 개별 과세·소송 결과는 사실관계에 따라 달라질 수 있습니다. 계약·신고 전 반드시 세무사·법무사·변호사 등 전문가의 최종 확인을 거치시기 바랍니다.',
   privacyItems: [

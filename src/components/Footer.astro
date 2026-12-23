@@ -4,31 +4,23 @@ import { SITE_CONFIG, withBase } from '@/config/site';
 
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-grid">
+    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:18px;">
       <div>
-        <div class="footer-brand">{SITE_CONFIG.companyName}</div>
-        <a class="footer-phone" href={SITE_CONFIG.phoneHref} aria-label={`대표번호 ${SITE_CONFIG.phoneDisplay} 전화 연결`}>
-          대표번호 {SITE_CONFIG.phoneDisplay}
-        </a>
-        <p style="margin:0 0 8px;">{SITE_CONFIG.disclaimerShort}</p>
-        <p style="margin:0; font-size:0.82rem; color:#a9bdb4;">{SITE_CONFIG.disclaimerTax}</p>
-      </div>
-      <div>
-        <div style="color:#f7f4ee; font-weight:700; margin-bottom:8px;">상담 및 정책 안내</div>
+        <div style="color:#f7f4ee; font-weight:700; margin-bottom:6px;">상담 및 정책 안내</div>
         <p style="margin:0;">
           공유지분 직접 매입 상담은 전화 또는 단일 공식 카카오톡 오픈채팅으로만 응대합니다.
           타 공유자에게 별도 연락하지 않는 비밀보장 원칙을 지킵니다.
         </p>
-        <div class="footer-links">
-          <a href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅 상담</a>
-          <a href={withBase('/privacy/')}>개인정보처리방침</a>
-          <a href={withBase('/guides/')}>실무 가이드</a>
-          <a href={withBase('/rss.xml')}>RSS</a>
-        </div>
+      </div>
+      <div class="footer-links" style="margin-top:0;">
+        <a href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer">카카오톡 오픈채팅 상담</a>
+        <a href={withBase('/privacy/')}>개인정보처리방침</a>
+        <a href={withBase('/guides/')}>실무 가이드</a>
+        <a href={withBase('/rss.xml')}>RSS</a>
       </div>
     </div>
     <div class="footer-bottom">
-      © 2026 {SITE_CONFIG.companyName}. All rights reserved. · 직접 매입 · 비중개 · 비대부 원칙 준수
+      © 2026 {SITE_CONFIG.companyName}. All rights reserved.
     </div>
   </div>
 </footer>

@@ -14,7 +14,7 @@ const fontFiles = [
 const cards = [
   {
     file: 'default.png',
-    eyebrow: '주식회사 제이옥션 · 1688-0976',
+    eyebrow: '공유지분매입센터 · 1688-0976',
     title1: '공유자 동의 없는 단독매도',
     title2: '상속·토지·임야 소수지분 매입',
     sub: '민법 제263조 · 비밀보장 · 2026년 5월 10일 이후 세무 요약 · 30초 무료 자가진단',

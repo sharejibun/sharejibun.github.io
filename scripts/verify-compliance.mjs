@@ -13,6 +13,7 @@ const BANNED_REGEXES = [
   { label: '무조건 100% 당일 매입', re: /무조건\s*100%\s*당일/g },
   { label: '시세대로 매입', re: /시세대로\s*매입/g },
   { label: '당일 100% 매입', re: /당일\s*100%\s*매입/g },
+  { label: '제이옥션(구 브랜드명)', re: /제이옥션/g },
 ];
 
 const errors = [];
@@ -120,9 +121,16 @@ for (const file of htmlFiles) {
   }
 
   // 2) Required identity & compliance notices
-  for (const must of ['주식회사 제이옥션', '1688-0976', '직접 매입', '비중개', '비대부', ALLOWED_KAKAO]) {
+  for (const must of ['공유지분매입센터', '1688-0976', '직접 매입', ALLOWED_KAKAO]) {
     if (!html.includes(must)) {
       errors.push(`[${rel}] Missing required string: ${must}`);
+    }
+  }
+  if (rel === 'index.html' || rel === 'privacy/index.html') {
+    for (const must of ['비중개', '비대부']) {
+      if (!html.includes(must)) {
+        errors.push(`[${rel}] Missing required string: ${must}`);
+      }
     }
   }
 
@@ -150,8 +158,8 @@ for (const file of htmlFiles) {
         errors.push(`[${rel}] Disallowed external link in footer: ${href}`);
       }
     }
-    if (/\b\d{3}-\d{2}-\d{5}\b/.test(footer) || /사업자등록번호|대표자명|법인등록번호/.test(footer)) {
-      errors.push(`[${rel}] Footer must omit corporate registration details.`);
+    if (/\b\d{3}-\d{2}-\d{5}\b/.test(footer) || /사업자등록번호|대표자명|법인등록번호|대표번호\s*1688-0976|공인중개사·중개업소/.test(footer)) {
+      errors.push(`[${rel}] Footer contains removed corporate/disclaimer details.`);
     }
   }
 
