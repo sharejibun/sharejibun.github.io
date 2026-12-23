@@ -48,7 +48,11 @@ if (!existsSync(distDir)) {
 }
 
 const allFiles = await walk(distDir);
-const htmlFiles = allFiles.filter((f) => f.endsWith('.html'));
+const htmlFiles = allFiles.filter((f) => {
+  if (!f.endsWith('.html')) return false;
+  const rel = relative(distDir, f).replaceAll('\\', '/');
+  return !/^(naver|google)[a-f0-9]+\.html$/i.test(rel);
+});
 const cssFiles = allFiles.filter((f) => f.endsWith('.css'));
 
 // Anti-AI CSS slop gate
