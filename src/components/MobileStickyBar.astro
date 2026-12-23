@@ -3,22 +3,34 @@ import { SITE_CONFIG, withBase } from '@/config/site';
 ---
 
 <nav class="mobile-sticky-bar" aria-label="모바일 빠른 상담 바">
-  <a class="msb-btn msb-call" href={SITE_CONFIG.phoneHref} aria-label={`전화 상담 ${SITE_CONFIG.phoneDisplay}`}>
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+  <a
+    class="msb-btn"
+    href={SITE_CONFIG.phoneHref}
+    data-cta="tel_click"
+    aria-label={`전화 상담 ${SITE_CONFIG.phoneDisplay}`}
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
     </svg>
     <span>전화 상담</span>
   </a>
-  <a class="msb-btn msb-kakao" href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer" aria-label="카카오톡 오픈채팅 상담 연결">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 3C6.48 3 2 6.58 2 11c0 2.86 1.87 5.37 4.69 6.78l-.96 3.55c-.08.29.24.53.5.36l4.18-2.77c.52.05 1.05.08 1.59.08 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/>
+  <a
+    class="msb-btn"
+    href={SITE_CONFIG.kakaoUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    data-cta="kakao_chat_click"
+    aria-label="카카오톡 비밀상담 연결"
+  >
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
     </svg>
-    <span>카톡 상담</span>
+    <span>카톡 비밀상담</span>
   </a>
-  <a class="msb-btn msb-diag" href={withBase('/#diagnosis')} aria-label="30초 적격 자가진단으로 이동">
-    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+  <a class="msb-btn msb-primary" href={withBase('/#consult')} aria-label="30초 간편접수로 이동">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
     </svg>
-    <span>30초 진단</span>
+    <span>30초 간편접수</span>
   </a>
 </nav>

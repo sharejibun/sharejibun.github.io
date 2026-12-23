@@ -14,24 +14,27 @@ const fontFiles = [
 const cards = [
   {
     file: 'default.png',
-    eyebrow: '공유지분매입센터 · 1688-0976',
+    label: '01  |  공유지분매입센터  ·  1688-0976',
     title1: '공유자 동의 없는 단독매도',
-    title2: '상속·토지·임야 소수지분 매입',
-    sub: '민법 제263조 · 비밀보장 · 2026년 5월 10일 이후 세무 요약 · 30초 무료 자가진단',
+    title2: '상속·토지·임야 소수지분 매입 검토',
+    sub: '민법 제263조 원칙 · 비밀유지 절차 · 2026년 5월 10일 이후 세무 기준 요약',
+    tag: '비대부 · 비중개 직접 매입 검토',
   },
   {
     file: 'solo-sale.png',
-    eyebrow: '단독매도 · 비밀보장 안내',
-    title1: '다른 공유자 동의 없이',
-    title2: '내 지분만 합법적으로 매도',
-    sub: '제263~268조 비교 · 5대 매입 제외 필터 · 30일 실거래가 신고·동시이행 절차',
+    label: '02  |  단독매도 · 비밀보장 실무 기준',
+    title1: '타 공유자 동의 없이 진행하는',
+    title2: '본인 지분 단독 처분과 4단계 절차',
+    sub: '민법 제263~268조 비교 · 제외 5대 필터 · 30일 실거래가 신고 및 동시이행',
+    tag: '타 공유자 미연락 비공개 검토',
   },
   {
     file: 'inherit-land.png',
-    eyebrow: '상속지분 · 토지 · 임야 세무 가이드',
+    label: '03  |  상속지분 · 토지 · 임야 세무 요약',
     title1: '2026년 5월 10일 이후',
-    title2: '소수지분 세무·적격성 핵심 정리',
-    sub: '취득세·양도세·종부세 별도 판정 · 비사업용(+10%p) 제외 3축 · 4대 불가 필터',
+    title2: '공동상속 소수지분 세무·적격성 기준',
+    sub: '취득세·양도세·종부세 별도 판정 · 비사업용 제외 3축 · 매입 불가 4대 필터',
+    tag: '세무사 최종 확인 필수 안내',
   },
 ];
 
@@ -44,32 +47,22 @@ function escapeXml(str) {
     .replaceAll("'", '&apos;');
 }
 
+// Flat institutional document style: zero gradients, zero glow, sharp 1px rules
 function buildSvg(card) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0B201B"/>
-      <stop offset="55%" stop-color="#11322A"/>
-      <stop offset="100%" stop-color="#1A453A"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="88%" cy="18%" r="45%">
-      <stop offset="0%" stop-color="#D5B27A" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#D5B27A" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
-  <rect x="44" y="44" width="1112" height="542" rx="26" fill="none" stroke="#C8A46B" stroke-opacity="0.35" stroke-width="2"/>
-  <rect x="88" y="102" width="380" height="48" rx="24" fill="#D5B27A" fill-opacity="0.16" stroke="#D5B27A" stroke-opacity="0.55" stroke-width="1.5"/>
-  <text x="114" y="134" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#E3C492">${escapeXml(card.eyebrow)}</text>
-  <text x="88" y="256" font-family="Malgun Gothic, sans-serif" font-size="64" font-weight="700" fill="#F7F4EE">${escapeXml(card.title1)}</text>
-  <text x="88" y="344" font-family="Malgun Gothic, sans-serif" font-size="64" font-weight="700" fill="#D5B27A">${escapeXml(card.title2)}</text>
-  <line x1="88" y1="398" x2="260" y2="398" stroke="#C8A46B" stroke-width="4" stroke-linecap="round"/>
-  <text x="88" y="454" font-family="Malgun Gothic, sans-serif" font-size="25" font-weight="400" fill="#C9D4CF">${escapeXml(card.sub)}</text>
-  <rect x="88" y="504" width="236" height="42" rx="8" fill="#FEE500"/>
-  <text x="206" y="532" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#191919">30초 적격 자가진단</text>
-  <text x="352" y="532" font-family="Malgun Gothic, sans-serif" font-size="20" font-weight="700" fill="#E3C492">비중개 · 비대부 직접 매입 법인</text>
-  <text x="1112" y="532" text-anchor="end" font-family="Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#9BB0A7">sharejibun.github.io</text>
+  <rect width="1200" height="630" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1200" height="14" fill="#162B49"/>
+  <rect x="0" y="544" width="1200" height="86" fill="#F7F6F3"/>
+  <line x1="0" y1="544" x2="1200" y2="544" stroke="#E2E0D8" stroke-width="2"/>
+  <rect x="76" y="76" width="1048" height="416" fill="none" stroke="#E2E0D8" stroke-width="1.5"/>
+  <rect x="76" y="76" width="6" height="416" fill="#162B49"/>
+  <text x="120" y="148" font-family="Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#8A6D3B">${escapeXml(card.label)}</text>
+  <line x1="120" y1="170" x2="460" y2="170" stroke="#8A6D3B" stroke-width="1.5"/>
+  <text x="120" y="274" font-family="Malgun Gothic, sans-serif" font-size="56" font-weight="700" fill="#181A1D">${escapeXml(card.title1)}</text>
+  <text x="120" y="352" font-family="Malgun Gothic, sans-serif" font-size="56" font-weight="700" fill="#162B49">${escapeXml(card.title2)}</text>
+  <text x="120" y="424" font-family="Malgun Gothic, sans-serif" font-size="24" font-weight="400" fill="#4E5660">${escapeXml(card.sub)}</text>
+  <text x="76" y="596" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="700" fill="#162B49">${escapeXml(card.tag)}</text>
+  <text x="1124" y="596" text-anchor="end" font-family="Malgun Gothic, sans-serif" font-size="21" font-weight="400" fill="#767E87">sharejibun.github.io</text>
 </svg>`;
 }
 

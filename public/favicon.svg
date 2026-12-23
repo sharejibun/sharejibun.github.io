@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="공유지분매입센터">
-  <rect width="64" height="64" rx="14" fill="#0F2A24"/>
-  <rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#C8A46B" stroke-width="1.5" opacity="0.55"/>
-  <path d="M19 43V25l13-7 13 7v18" fill="none" stroke="#F4EFE6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M32 18v25" stroke="#C8A46B" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M32 30l13 6" stroke="#C8A46B" stroke-width="2.5" stroke-linecap="round"/>
-  <circle cx="25.5" cy="34" r="2.2" fill="#F4EFE6"/>
+  <rect width="64" height="64" rx="8" fill="#162B49"/>
+  <rect x="8" y="8" width="48" height="48" rx="4" fill="none" stroke="#8A6D3B" stroke-width="1.5"/>
+  <path d="M20 44V24l12-6 12 6v20" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="square"/>
+  <path d="M32 18v26M32 31l12 5" stroke="#C8AE7B" stroke-width="2.2" stroke-linecap="square"/>
 </svg>

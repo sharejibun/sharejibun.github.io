@@ -2,9 +2,9 @@
 import { SITE_CONFIG, withBase } from '@/config/site';
 
 const navItems = [
-  { label: '단독매도', href: withBase('/#solo-sale') },
-  { label: '상속·토지 세무', href: withBase('/#inherit-tax') },
-  { label: '30초 진단', href: withBase('/#diagnosis') },
+  { label: '검토 기준', href: withBase('/#criteria') },
+  { label: '단독매도·세무', href: withBase('/#solo-sale') },
+  { label: '진행 절차', href: withBase('/#process') },
   { label: '실무 가이드', href: withBase('/guides/') },
   { label: 'FAQ', href: withBase('/#faq') },
 ];
@@ -12,11 +12,11 @@ const navItems = [
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand-link" href={withBase('/')} aria-label="공유지분매입센터 홈">
-      <img class="brand-mark" src={withBase('/favicon.svg')} alt="" width="30" height="30" />
+    <a class="brand-link" href={withBase('/')} aria-label={`${SITE_CONFIG.brandName} 홈`}>
+      <img class="brand-mark" src={withBase('/favicon.svg')} alt="" width="28" height="28" />
       <span>
-        {SITE_CONFIG.companyName}
-        <span class="brand-sub">단독매도 · 상속지분 직접 매입</span>
+        {SITE_CONFIG.brandName}
+        <span class="brand-sub">{SITE_CONFIG.brandSub}</span>
       </span>
     </a>
 
@@ -25,11 +25,28 @@ const navItems = [
     </nav>
 
     <div class="header-actions">
-      <a class="btn btn-sm btn-outline-light" href={SITE_CONFIG.phoneHref} aria-label={`전화 상담 ${SITE_CONFIG.phoneDisplay}`}>
+      <a
+        class="btn btn-sm btn-secondary num"
+        href={SITE_CONFIG.phoneHref}
+        data-cta="tel_click"
+        aria-label={`대표번호 ${SITE_CONFIG.phoneDisplay} 전화 상담`}
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
         {SITE_CONFIG.phoneDisplay}
       </a>
-      <a class="btn btn-sm btn-kakao" href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer">
-        카톡 상담
+      <a
+        class="btn btn-sm btn-primary"
+        href={SITE_CONFIG.kakaoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cta="kakao_chat_click"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+        </svg>
+        카카오톡 1:1 상담
       </a>
     </div>
 
@@ -41,7 +58,7 @@ const navItems = [
       aria-controls="mobileNav"
       aria-expanded="false"
     >
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
         <path d="M4 7h16M4 12h16M4 17h16" />
       </svg>
     </button>
@@ -57,12 +74,8 @@ const navItems = [
       <li><a href={withBase('/privacy/')} data-mobile-nav-link>개인정보처리방침</a></li>
     </ul>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-      <a class="btn btn-outline-light" href={SITE_CONFIG.phoneHref} aria-label={`전화 상담 ${SITE_CONFIG.phoneDisplay}`}>
-        전화 {SITE_CONFIG.phoneDisplay}
-      </a>
-      <a class="btn btn-kakao" href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer">
-        오픈채팅 상담
-      </a>
+      <a class="btn btn-secondary num" href={SITE_CONFIG.phoneHref} data-cta="tel_click">전화 {SITE_CONFIG.phoneDisplay}</a>
+      <a class="btn btn-primary" href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer" data-cta="kakao_chat_click">카톡 상담</a>
     </div>
   </nav>
 </div>

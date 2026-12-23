@@ -38,10 +38,10 @@ const orgSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   '@id': `${SITE_CONFIG.siteUrl}/#organization`,
-  name: SITE_CONFIG.companyName,
+  name: SITE_CONFIG.brandName,
   url: `${SITE_CONFIG.siteUrl}/`,
   telephone: SITE_CONFIG.phoneDisplay,
-  description: SITE_CONFIG.disclaimerShort,
+  description: SITE_CONFIG.disclaimerLegal,
   sameAs: [SITE_CONFIG.kakaoUrl],
 };
 
@@ -73,12 +73,20 @@ const schemas = [orgSchema, breadcrumbSchema, ...extraSchemas];
     )}
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
-    <link rel="alternate" type="application/rss+xml" title={`${SITE_CONFIG.companyName} 실무 가이드 RSS`} href={absoluteUrl('/rss.xml')} />
-    <meta name="theme-color" content="#0F2A24" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE_CONFIG.brandName} 실무 가이드 RSS`} href={absoluteUrl('/rss.xml')} />
+    <meta name="theme-color" content="#162B49" />
 
+    <!-- Pretendard Variable CDN (한글 본문 가독성 최적화) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+
+    <!-- Open Graph (카카오톡 미리보기 1200x630 규격 절대경로) -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ko_KR" />
-    <meta property="og:site_name" content={SITE_CONFIG.companyName} />
+    <meta property="og:site_name" content={SITE_CONFIG.brandName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -90,6 +98,15 @@ const schemas = [orgSchema, breadcrumbSchema, ...extraSchemas];
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
+    <!--
+      GA4 / 네이버 애널리틱스 스크립트 삽입 위치:
+      - GA4: src/config/site.ts 의 ga4MeasurementId 입력 또는 아래에 gtag.js 삽입
+      - Naver Analytics: wcslog.js 및 wcs_add["wa"] = "발급ID" 삽입
+    -->
+    {SITE_CONFIG.ga4MeasurementId && (
+      <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE_CONFIG.ga4MeasurementId}`}></script>
+    )}
+
     <JsonLd data={schemas} />
   </head>
   <body>
@@ -99,5 +116,30 @@ const schemas = [orgSchema, breadcrumbSchema, ...extraSchemas];
     </main>
     <Footer />
     <MobileStickyBar />
+
+    <!-- 전환 이벤트 안전 래퍼 (GA4 / 네이버 애널리틱스 미연동 시에도 오류 없이 동작) -->
+    <script is:inline>
+      window.trackSiteEvent = function (eventName, params) {
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params || {});
+          }
+          if (typeof window.wcs_do === 'function') {
+            window.wcs_do();
+          }
+        } catch {
+          // tracking never blocks UX
+        }
+      };
+
+      document.addEventListener('click', (event) => {
+        const el = event.target && event.target.closest ? event.target.closest('[data-cta]') : null;
+        if (!el) return;
+        const name = el.getAttribute('data-cta');
+        if (name) {
+          window.trackSiteEvent(name, { label: (el.textContent || '').trim().slice(0, 40) });
+        }
+      });
+    </script>
   </body>
 </html>

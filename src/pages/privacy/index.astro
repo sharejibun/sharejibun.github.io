@@ -4,8 +4,8 @@ import { SITE_CONFIG, withBase } from '@/config/site';
 ---
 
 <BaseLayout
-  title={`개인정보처리방침 | ${SITE_CONFIG.companyName}`}
-  description="공유지분매입센터 상담 페이지의 개인정보 보호법 제15조 제2항 4대 필수 고지 및 서버 미저장 처리 원칙 안내."
+  title={`개인정보처리방침 | ${SITE_CONFIG.brandName}`}
+  description="공유지분매입센터의 개인정보 보호법 제15조 제2항 4대 필수 고지, 보유 기간(1년) 및 국외 이전 여부 안내."
   ogImage="/og/default.png"
   canonicalPath="/privacy/"
   breadcrumbs={[
@@ -13,16 +13,16 @@ import { SITE_CONFIG, withBase } from '@/config/site';
     { name: '개인정보처리방침', path: '/privacy/' },
   ]}
 >
-  <section class="section" style="padding-top:42px;">
+  <section class="section" style="padding-top:44px;">
     <div class="container">
       <article class="article-wrap">
         <nav class="breadcrumb" aria-label="현재 위치">
           <a href={withBase('/')}>홈</a><span>/</span><span>개인정보처리방침</span>
         </nav>
 
-        <h1 style="margin:0 0 12px; font-size:1.85rem; letter-spacing:-0.025em;">개인정보처리방침</h1>
-        <p style="margin:0 0 24px; color:var(--ink-muted); font-size:0.92rem;">
-          시행일: 2026년 12월 23일 · 운영: {SITE_CONFIG.companyName} (대표번호 {SITE_CONFIG.phoneDisplay})
+        <h1 style="margin:0 0 12px; font-size:1.75rem; letter-spacing:-0.025em;">개인정보처리방침</h1>
+        <p class="num" style="margin:0 0 28px; color:var(--ink-caption); font-size:0.86rem;">
+          시행일: 2026년 12월 23일 · 운영: {SITE_CONFIG.brandName} ({SITE_CONFIG.phoneDisplay})
         </p>
 
         <div class="article-body">
@@ -32,7 +32,7 @@ import { SITE_CONFIG, withBase } from '@/config/site';
               <tbody>
                 {SITE_CONFIG.privacyItems.map((item) => (
                   <tr>
-                    <th style="width:28%; background:var(--surface-soft); color:var(--ink);">{item.label}</th>
+                    <th style="width:28%; background:var(--bg-alt); color:var(--ink);">{item.label}</th>
                     <td>{item.value}</td>
                   </tr>
                 ))}
@@ -42,26 +42,30 @@ import { SITE_CONFIG, withBase } from '@/config/site';
 
           <h2>2. 웹사이트 서버 미저장 원칙</h2>
           <p>
-            본 사이트는 GitHub Pages 정적 웹페이지로 운영되며, 30초 적격 자가진단 및 2단계 간편 입력에서 작성하신 내용은
-            외부 서버나 데이터베이스로 전송·저장되지 않습니다. 고객 브라우저 내부에서만 상담 요약 문자열을 생성하여
-            클립보드에 복사하며, 이후 공식 카카오톡 오픈채팅으로 직접 전송하신 메시지만 상담 응대에 활용됩니다.
+            본 웹사이트는 GitHub Pages 정적 웹페이지로 운영되며, 2단계 간편 접수에서 작성하신 내용은 별도 DB에 저장되지 않습니다.
+            브라우저 내부에서 상담 요약을 생성·복사한 뒤 공식 카카오톡 오픈채팅으로 직접 보내주신 정보만 1차 검토 및 회신에 활용됩니다.
           </p>
 
-          <h2>3. 민감정보 입력 금지</h2>
+          <h2>3. 개인정보의 국외 이전 안내</h2>
           <p>
-            상담 예비 검토 단계에서는 <strong>주민등록번호, 금융·신용정보, 계좌 비밀번호</strong> 등 고유식별·민감정보를 절대 입력하지 마시기 바랍니다.
-            자가진단 폼은 주민등록번호 패턴 입력 시 복사를 자동 차단하는 안전장치를 포함하고 있습니다.
+            현재 본 사이트는 외부 해외 폼 서비스(Tally, Formspree 등)로 개인정보를 직접 전송하지 않습니다.
+            향후 해외 기반 폼 서비스 또는 클라우드 분석 도구를 연동할 경우, 이전받는 자·이전 국가·항목·보유 기간을 사전에 본 방침에 공개하고 별도 동의를 받겠습니다.
           </p>
 
-          <h2>4. 개인정보 열람·정정·삭제 요청</h2>
+          <h2>4. 고유식별·민감정보 입력 금지</h2>
           <p>
-            카카오톡 오픈채팅 또는 전화 상담 중 전달된 정보의 열람·정정·삭제·처리정지는 대표번호({SITE_CONFIG.phoneDisplay}) 또는
-            단일 공식 <a href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:700;">카카오톡 오픈채팅</a>으로 요청하시면
-            지체 없이 조치하겠습니다.
+            주민등록번호, 계좌번호, 신용정보 등은 입력하지 마시기 바랍니다. 상담 접수 폼에는 주민등록번호·카드번호 패턴 입력을 자동 차단하는 안전장치가 적용되어 있습니다.
           </p>
 
-          <h2>5. 비중개 · 비대부 원칙 고지</h2>
-          <p>{SITE_CONFIG.disclaimerShort}</p>
+          <h2>5. 열람·정정·삭제 요청</h2>
+          <p>
+            상담 과정에서 전달된 정보의 열람·정정·삭제·처리정지 요청은 대표번호({SITE_CONFIG.phoneDisplay}) 또는
+            공식 <a href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer" data-cta="kakao_chat_click" style="color:var(--navy); font-weight:600; text-decoration:underline;">카카오톡 1:1 상담</a>으로
+            연락하시면 지체 없이 조치하겠습니다.
+          </p>
+
+          <h2>6. 법적 안내</h2>
+          <p>{SITE_CONFIG.disclaimerLegal}</p>
         </div>
       </article>
     </div>

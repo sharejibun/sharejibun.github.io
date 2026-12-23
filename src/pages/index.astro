@@ -2,32 +2,100 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SoloSaleModules from '@/components/SoloSaleModules.astro';
 import InheritTaxModules from '@/components/InheritTaxModules.astro';
-import EligibilityWizard from '@/components/EligibilityWizard.astro';
+import ConsultForm from '@/components/ConsultForm.astro';
 import { SITE_CONFIG, withBase } from '@/config/site';
 import { GUIDE_ARTICLES } from '@/data/guides';
+
+const criteria = [
+  {
+    num: '01',
+    title: '소유 형태 및 등기 권리관계',
+    body: '일반 공유 여부와 합유(민법 제271~273조)·총유(제275~277조) 해당 여부를 먼저 구분합니다. 압류·가압류·가처분, 근저당 설정 금액, 등기된 5년 불분할 특약(제268조 제2항) 유무도 함께 확인합니다.',
+    docs: '등기사항전부증명서(갑구·을구), 토지·임야대장',
+  },
+  {
+    num: '02',
+    title: '지분율·공유자 구성 및 점유 현황',
+    body: '본인 지분율과 전체 공유자 수, 실제 점유·임대 현황(타 공유자 거주·제3자 임대차 여부)을 점검합니다. 구분소유적 공유나 동업계약상 우선매수권 특약 유무도 확인 대상입니다.',
+    docs: '건축물대장, 임대차계약서(해당 시), 현황 메모',
+  },
+  {
+    num: '03',
+    title: '지목·입지 및 공법상 제한',
+    body: '토지·임야의 경우 도로 접면 여부, 농지취득자격증명(농지법 제8조) 발급 가능성, 토지거래허가구역 지정 여부, 불법전용·분묘 기지권 등 원상복구 리스크를 검토합니다.',
+    docs: '토지이용계획확인서, 지적도, 현장 사진(선택)',
+  },
+  {
+    num: '04',
+    title: '세무·처분 일정 및 대안 적합성',
+    body: '상속 지분과 유상 추가 취득 지분의 혼재 여부(사전-2020-법규재산-0566), 상속 후 5년 이내 양도·8년 재촌 특례 해당 여부를 살펴보고, 타 공유자 협의나 분할심판이 더 유리한지도 함께 안내합니다.',
+    docs: '취득 원인·시기 확인 내용 (계약 전 세무사 최종 확인 필수)',
+  },
+];
+
+const processSteps = [
+  {
+    num: 'STEP 01',
+    title: '접수',
+    desc: '2단계 간편 접수, 전화 또는 카카오톡 1:1 상담으로 기본 정보를 전달합니다.',
+  },
+  {
+    num: 'STEP 02',
+    title: '공적장부 검토',
+    desc: '등기사항전부증명서·대장·토지이용계획 등을 바탕으로 권리·제약 사항을 확인합니다.',
+  },
+  {
+    num: 'STEP 03',
+    title: '가능/보류 및 조건 안내',
+    desc: '매입 가능·보류 여부와 할인 반영 근거, 대안 절차를 투명하게 설명합니다.',
+  },
+  {
+    num: 'STEP 04',
+    title: '계약',
+    desc: '조건 합의 시 매매계약을 체결하고 계약일 30일 이내 실거래가 신고(법 제3조)를 준비합니다.',
+  },
+  {
+    num: 'STEP 05',
+    title: '잔금 및 이전 동시 정산',
+    desc: '법무사 입회하에 잔금 지급과 소유권이전등기 서류 접수를 동시 진행합니다.',
+  },
+];
 
 const faqs = [
   {
     q: '다른 공유자에게 알리지 않고 내 지분만 팔 수 있나요?',
-    a: '합유·총유나 등기된 불분할·처분제한 특약, 사해행위(민법 제406조) 사유가 없는 일반 공유부동산이라면 민법 제263조에 따라 본인 지분만 단독 매도할 수 있습니다. 공유지분매입센터는 타 공유자 미연락 원칙을 지킵니다.',
+    a: '합유·총유, 구분소유적 공유, 등기된 불분할·처분제한 특약, 사해행위(민법 제406조) 우려가 없는 일반 공유부동산이라면 민법 제263조에 따라 본인 지분만 단독 매도할 수 있습니다. 상담 단계에서 타 공유자에게 연락하지 않습니다.',
   },
   {
-    q: '법인에 팔면 시세 그대로 받을 수 있나요?',
-    a: '아닙니다. 직접 매입 법인은 추후 협상·보유·분쟁·명도 리스크와 비용을 모두 부담하므로 시세 전액이 아닌 할인 매입으로 산정합니다. 타 공유자 협의가 가능하다면 우선 제안을 먼저 검토하시는 것이 유리합니다.',
+    q: '법인에 매각하면 시세 전액을 받을 수 있나요?',
+    a: '아닙니다. 공유지분 직접 매입은 향후 보유·협의·분쟁·명도·환가 비용과 리스크가 반영되므로 전체 시세 지분가액 대비 할인이 적용됩니다. 타 공유자와의 협의 매각이 가능하다면 우선 제안을 먼저 검토하시는 것이 유리합니다.',
   },
   {
     q: '기획부동산 지분쪼개기나 종중 땅도 매입하나요?',
-    a: '매입하지 않습니다. 종중 총유(민법 제275~277조) 부동산은 개인 지분 자체가 없으며, 기획부동산 세분화 물건·농취증 미발급/불법전용 농지·극단적 맹지·토지거래허가구역 물건도 일괄 매입 제외 대상입니다.',
+    a: '매입하지 않습니다. 종중 총유(민법 제275~277조) 부동산은 개인 지분 자체가 없고, 기획부동산 세분화 토지, 농취증 제한·불법전용 농지, 극단적 맹지, 토지거래허가구역 물건도 보류·제외 대상입니다.',
   },
   {
-    q: '2026년 5월 10일 이후 상속 소수지분을 팔면 무조건 중과되나요?',
-    a: '상속으로 취득한 공동상속주택 소수지분 양도는 일반과세 취지로 해석되나, 상속 후 다른 상속인의 지분을 매매로 추가 취득한 부분(사전-2020-법규재산-0566)이나 최다 지분자 역전 여부에 따라 결과가 달라집니다. 계약 전 세무사 확인이 필수입니다.',
+    q: '2026년 5월 10일 이후 상속 소수지분을 팔면 중과세율이 바로 적용되나요?',
+    a: '상속으로 취득한 공동상속주택 소수지분 양도는 일반과세 취지로 해석되나, 상속 후 다른 상속인 지분을 매매로 추가 취득한 부분(사전-2020-법규재산-0566)이나 최다 지분자 역전 여부에 따라 결과가 달라집니다. 계약 전 세무사 확인이 필수입니다.',
   },
   {
-    q: '30초 자가진단에 입력한 정보는 서버에 저장되나요?',
-    a: '저장되지 않습니다. 본 웹사이트는 정적 페이지로 운영되며, 입력 내용은 고객 브라우저에서 요약 텍스트로 복사된 뒤 단일 공식 카카오톡 오픈채팅으로 이동할 때 고객이 직접 붙여넣는 구조입니다.',
+    q: '상담 폼에 입력한 정보는 서버에 저장되나요?',
+    a: '저장되지 않습니다. 본 웹사이트는 정적 페이지로 운영되며, 입력 내용은 브라우저에서 요약 텍스트로 복사된 뒤 카카오톡 오픈채팅으로 직접 전송하실 때만 1차 검토 및 회신에 사용됩니다.',
   },
 ];
+
+const faqSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
 ---
 
 <BaseLayout
@@ -36,125 +104,269 @@ const faqs = [
   ogImage="/og/default.png"
   canonicalPath="/"
   breadcrumbs={[{ name: '홈', path: '/' }]}
+  extraSchemas={[faqSchema]}
 >
-  <!-- Hero -->
+  <!-- Editorial 2-Column Hero -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="hero-kicker">공유지분매입센터 · 자체 자금 직접 매입 (비중개 · 비대부)</div>
-        <h1>
-          공유자 동의 없는 <span class="accent">단독매도</span>부터<br />
-          <span class="accent">상속·토지·임야</span> 소수지분까지
-        </h1>
+        <span class="hero-meta">{SITE_CONFIG.brandName} · 직접 매입 실무 검토</span>
+        <h1>공유지분 단독매도와<br />상속·토지 소수지분,<br />사실 기준으로 먼저 검토합니다</h1>
         <p class="hero-lead">
-          민법 제263조 단독처분·비밀보장 실무 기준과 2026년 5월 10일 이후 공동상속주택·토지·임야 세무 요약을
-          한 페이지에 정리했습니다. 매입 불가 사유와 할인 매입 구조를 투명하게 확인한 뒤 30초 무료 자가진단으로 검토받으세요.
+          타 공유자 동의 없는 지분 처분(민법 제263조) 절차와 2026년 5월 10일 이후 공동상속 소수지분 세무·적격성 기준을
+          정리했습니다. 중개·여신 알선이 아닌 자체 자금 직접 매입 가능 여부를 비공개로 안내해 드립니다.
         </p>
         <div class="hero-cta-row">
-          <a class="btn btn-primary btn-lg" href="#diagnosis">30초 적격 자가진단 시작</a>
-          <a class="btn btn-kakao btn-lg" href={SITE_CONFIG.kakaoUrl} target="_blank" rel="noopener noreferrer">
-            카카오톡 오픈채팅 상담
+          <a class="btn btn-primary btn-lg" href="#consult" data-cta="hero_consult_click">
+            무료 1차 검토 접수
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
           </a>
-          <a class="btn btn-outline-light btn-lg" href={SITE_CONFIG.phoneHref} aria-label={`전화 상담 ${SITE_CONFIG.phoneDisplay}`}>
-            전화 {SITE_CONFIG.phoneDisplay}
+          <a
+            class="btn btn-kakao-outline btn-lg"
+            href={SITE_CONFIG.kakaoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta="kakao_chat_click"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            카카오톡 1:1 비밀상담
           </a>
         </div>
-        <div class="hero-trust-strip">
-          <span>✓ 타 공유자 미연락 비밀보장</span>
-          <span>✓ 문자·카톡 우선 비대면 검토</span>
-          <span>✓ 기획부동산·사해행위·상속 사냥 배제</span>
+        <div class="hero-notes">
+          <span>타 공유자 미연락 원칙</span>
+          <span>문자·카톡 우선 소통</span>
+          <span>사해행위·기획부동산 매입 제외</span>
         </div>
       </div>
 
-      <aside class="hero-card" aria-label="상황별 바로가기">
-        <h2>내 상황에 맞는 영역 바로 확인</h2>
-        <div class="path-cards">
-          <a class="path-card" href="#solo-sale">
-            <span class="path-card-tag">SITE 2 통합 영역 · 민법 제263조</span>
-            <strong>공유자 동의 없는 단독매도 · 비밀보장 →</strong>
-            <p>가능 vs 동의 필요 비교표, 5대 매입 제외 필터, 30일 실거래가 신고·4단계 절차, 3대 현실 대안 비교</p>
-          </a>
-          <a class="path-card" href="#inherit-tax">
-            <span class="path-card-tag">SITE 3 통합 영역 · 2026.5.10 이후 세무</span>
-            <strong>상속지분 · 토지 · 임야 소수지분 적격성 →</strong>
-            <p>취득세·양도세·종부세 별도 판정, 비사업용(+10%p) 제외 3축, 4대 불가 필터, 협의 대안 우선 가이드</p>
-          </a>
-          <a class="path-card" href="#diagnosis">
-            <span class="path-card-tag">서버 미저장 · 2단계 간편 연결</span>
-            <strong>30초 적격 자가진단 &amp; 오픈채팅 직행 →</strong>
-            <p>기획부동산·종중 즉시 필터링, 주민등록번호 차단 가드, 개인정보 4대 고지 동의 후 요약 자동 복사</p>
-          </a>
+      <aside class="doc-card" aria-label="1차 지분 검토 요약표">
+        <div class="doc-card-head">
+          <h2>1차 지분 검토 요약표</h2>
+          <span>기준일 2026.12</span>
+        </div>
+        <dl class="doc-dl">
+          <div class="doc-dl-row">
+            <dt>검토 대상</dt>
+            <dd>아파트·빌라·상가·토지·임야의 일반 공유지분 및 상속 완료 소수지분</dd>
+          </div>
+          <div class="doc-dl-row">
+            <dt>기준 서류</dt>
+            <dd>등기사항전부증명서, 대장, 토지이용계획확인서 (1차 접수 시 주소·사건번호만 필요)</dd>
+          </div>
+          <div class="doc-dl-row">
+            <dt>비밀 유지</dt>
+            <dd>검토·협의 단계에서 타 공유자·가족·임차인 미연락, 본인 서류만으로 진행</dd>
+          </div>
+          <div class="doc-dl-row">
+            <dt>회신 흐름</dt>
+            <dd>접수 → 공적장부 확인 → 가능/보류 및 리스크 할인 조건 안내 → 계약 여부 결정</dd>
+          </div>
+          <div class="doc-dl-row">
+            <dt>거래 성격</dt>
+            <dd>자체 자금 직접 매입 검토 (중개·대부·여신 알선 미취급)</dd>
+          </div>
+        </dl>
+        <div class="doc-card-links">
+          <a href="#criteria">검토 기준 01–04</a>
+          <a href="#solo-sale">민법 제263조 비교표</a>
+          <a href="#inherit-tax">2026.05.10 세무 요약</a>
         </div>
       </aside>
     </div>
   </section>
 
-  <!-- Key summary ribbon -->
-  <section style="padding:26px 0 34px;">
+  <!-- 01. 검토 기준 (numbered 2-col rule list) -->
+  <section class="section section-alt" id="criteria">
     <div class="container">
-      <div class="kpi-strip">
-        <div class="kpi-item">
-          <strong>민법 제263조</strong>
-          <span>일반 공유지분 단독 매도 근거</span>
+      <div class="section-head">
+        <span class="section-label">01 · REVIEW CRITERIA</span>
+        <h2 class="section-title">공유지분 1차 검토 4대 기준</h2>
+        <p class="section-desc">
+          단순 지분율만으로 가격을 정하지 않습니다. 공적장부상 권리 제한과 실제 환가 가능성을 아래 순서로 확인합니다.
+        </p>
+      </div>
+      <div class="criteria-list">
+        {criteria.map((item) => (
+          <div class="criteria-row">
+            <div class="criteria-head">
+              <span class="criteria-num">{item.num}</span>
+              <h3>{item.title}</h3>
+            </div>
+            <div class="criteria-body">
+              <p>{item.body}</p>
+              <div class="criteria-meta"><strong>확인 서류:</strong> {item.docs}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. 매입 가능 vs 보류·제외 기준 (2-col transparent table) -->
+  <section class="section" id="eligibility">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">02 · ELIGIBILITY</span>
+        <h2 class="section-title">매입 검토 가능 대상 vs 보류·제외 기준</h2>
+        <p class="section-desc">
+          법적 처분 제한이 있거나 분쟁·권리 하자가 해소되지 않는 물건은 사전에 명확히 보류·제외합니다.
+        </p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-panel compare-panel-ok">
+          <h3><span class="status-tag status-ok" style="margin-right:8px;">가능</span>1차 검토 가능 대상</h3>
+          <ul>
+            <li><strong>일반 공유부동산 본인 지분:</strong> 합유·총유가 아니며 등기상 처분금지 제한이 없는 지분</li>
+            <li><strong>상속등기가 완료된 소수지분:</strong> 협의 또는 법정상속분 등기가 마쳐져 지분 특정이 가능한 물건</li>
+            <li><strong>장기 연락 두절·분쟁 공유지분:</strong> 타 공유자 협의가 사실상 중단되어 직접 정리가 필요한 사례</li>
+            <li><strong>토지·임야 적격 지분:</strong> 도로 접면, 권리 확인, 분할·활용 가능성이 객관적으로 확인되는 필지</li>
+          </ul>
         </div>
-        <div class="kpi-item">
-          <strong>계약일 +30일</strong>
-          <span>실거래가 신고 기한 (법 제3조)</span>
-        </div>
-        <div class="kpi-item">
-          <strong>2026.05.10 이후</strong>
-          <span>중과 유예 종료 기준 세무 요약</span>
-        </div>
-        <div class="kpi-item">
-          <strong>1688-0976</strong>
-          <span>직접 매입 · 비중개 · 비대부 상담</span>
+        <div class="compare-panel compare-panel-no">
+          <h3><span class="status-tag status-no" style="margin-right:8px;">제외</span>보류·제외 기준</h3>
+          <ul>
+            <li><strong>사해행위 우려(민법 제406조):</strong> 채무 초과 상태에서 채권자 강제집행 회피 목적이 의심되는 거래</li>
+            <li><strong>합유·종중 총유(제271~273조 / 제275~277조):</strong> 전원 동의 또는 총회 결의 없이 처분할 수 없는 재산</li>
+            <li><strong>특약·가처분 제한:</strong> 구분소유적 공유, 등기된 5년 불분할 특약(제268조), 우선매수권·처분금지 가처분</li>
+            <li><strong>기획부동산·불법전용·권리불명:</strong> 지분쪼개기 토지, 농취증 제한(농지법 제8조)·분묘 미해결·극단적 맹지·토지거래허가구역</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Site 2 Module -->
+  <!-- 03. 진행 절차 (thin-line step bar) -->
+  <section class="section section-alt" id="process">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-label">03 · PROCESS</span>
+        <h2 class="section-title">진행 절차</h2>
+        <p class="section-desc">
+          접수부터 소유권이전·잔금 정산까지 5단계로 진행하며, 모든 서류와 조건은 계약 전에 서면으로 안내합니다.
+        </p>
+      </div>
+      <div class="step-bar">
+        {processSteps.map((s) => (
+          <div class="step-cell">
+            <span class="step-num">{s.num}</span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </div>
+        ))}
+      </div>
+      <p style="margin:14px 0 0; font-size:0.82rem; color:var(--ink-caption);">
+        ※ 부동산 거래신고 등에 관한 법률 제3조에 따라 계약 체결일로부터 30일 이내 실거래가를 신고합니다.
+        동일 순위번호 내 동명이인 공유자 중 일부가 지분을 이전하는 경우에는 대법원 등기예규 제1313호에 따라 등기목적과 지분을 명확히 특정합니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- 비밀보장 및 유의사항 -->
+  <section class="section" id="confidentiality">
+    <div class="container">
+      <div class="editorial-split">
+        <div id="editorialMediaSlot">
+          <figure class="editorial-figure" style="margin-bottom:20px;">
+            <img
+              src={withBase('/images/office-architecture.webp')}
+              alt="차분한 회색 석재와 유리 외관의 현대식 업무 건물 참고 이미지"
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>공적장부 기반 실무 검토 원칙을 상징하는 참고 이미지 (실제 사업장 외관 사진 아님)</figcaption>
+          </figure>
+          <div class="doc-card" style="background:var(--bg); border-top:2px solid var(--brass);">
+            <div class="doc-card-head">
+              <h2>가격 산정 및 유의사항 안내</h2>
+              <span>TRANSPARENCY</span>
+            </div>
+            <dl class="doc-dl">
+              <div class="doc-dl-row">
+                <dt>할인 반영</dt>
+                <dd>공유지분 특성상 전체 시세 지분가액 그대로 거래되기 어렵고, 권리·점유·명도·환가 기간 리스크가 반영됩니다.</dd>
+              </div>
+              <div class="doc-dl-row">
+                <dt>선행 검토</dt>
+                <dd>타 공유자가 정상 가격으로 인수할 의사가 있다면 우선 제안을 먼저 진행하시는 것이 유리합니다.</dd>
+              </div>
+              <div class="doc-dl-row">
+                <dt>등기 안전</dt>
+                <dd>모든 매매는 지정 법무사를 통해 잔금 입금과 소유권이전등기 서류 접수를 동시 이행합니다.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+        <div>
+          <span class="section-label">CONFIDENTIALITY</span>
+          <h2 class="section-title" style="font-size:1.55rem;">비밀보장 및 유의사항</h2>
+          <ul class="principle-list">
+            <li>
+              <strong>타 공유자 동의 불필요 (민법 제263조 원칙)</strong>
+              <span>법적 처분 제한이 없는 일반 공유부동산에서는 타 공유자의 인감증명서나 동의 없이 본인 서류만으로 지분 매매가 가능합니다.</span>
+            </li>
+            <li>
+              <strong>상담 단계 비공개 원칙</strong>
+              <span>예비 검토와 조건 협의 중에는 다른 공유자·가족·임차인에게 연락하거나 방문하지 않으며, 문자·카카오톡을 우선 소통 수단으로 사용합니다.</span>
+            </li>
+            <li>
+              <strong>리스크 할인 구조의 균형 있는 고지</strong>
+              <span>직접 매입 법인이 향후 협상·보유·분할소송 비용을 감수해야 하므로 시세 대비 할인이 불가피합니다. 산정 근거를 확인하신 뒤 충분히 비교해 결정하시기 바랍니다.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. Site 2 Legal Reference -->
   <SoloSaleModules />
 
-  <!-- Site 3 Module -->
+  <!-- 05. Site 3 Tax & Inheritance -->
   <InheritTaxModules />
 
-  <!-- Interactive 30s Diagnostic + 2-Step Form -->
-  <EligibilityWizard sourceTag="통합랜딩-메인" />
+  <!-- 06. 2-Step Lightweight Consultation Form -->
+  <ConsultForm sourceTag="통합랜딩-메인" />
 
-  <!-- Core Practical Guides Hub -->
+  <!-- 07. Editorial Guides List -->
   <section class="section" id="guides">
     <div class="container">
       <div class="section-head" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:14px; max-width:none;">
         <div>
-          <span class="eyebrow">실무 가이드 아카이브</span>
-          <h2 class="section-title" style="margin-bottom:6px;">단독매도 · 상속 · 토지 핵심 실무 글 6선</h2>
-          <p class="section-desc">검색용 중복 치환 글 없이 실제 계약·세무·등기 판단에 필요한 법령 기준만 담았습니다.</p>
+          <span class="section-label">07 · PRACTICE GUIDES</span>
+          <h2 class="section-title" style="margin-bottom:6px;">실무 참고 가이드</h2>
+          <p class="section-desc">계약·세무·등기 판단에 직접 필요한 법령과 유권해석만 정리했습니다.</p>
         </div>
-        <a class="btn btn-outline-dark" href={withBase('/guides/')}>전체 가이드 보기 →</a>
+        <a class="btn btn-secondary btn-sm" href={withBase('/guides/')}>전체 보기</a>
       </div>
 
-      <div class="grid-3">
+      <div class="guide-list">
         {GUIDE_ARTICLES.map((article) => (
-          <a class="card guide-card" href={withBase(`/guides/${article.slug}/`)}>
-            <span class={`badge ${article.category === '단독매도·비밀보장' ? 'badge-ok' : 'badge-gold'}`}>
-              {article.category}
-            </span>
-            <h3>{article.title}</h3>
-            <p>{article.description}</p>
-            <div class="guide-meta">자세히 읽기 →</div>
+          <a class="guide-row" href={withBase(`/guides/${article.slug}/`)}>
+            <span class="guide-row-cat">{article.category}</span>
+            <div>
+              <h3>{article.title}</h3>
+              <p>{article.description}</p>
+            </div>
+            <span class="guide-row-date">{article.pubDate}</span>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section section-alt" id="faq">
+  <!-- 08. FAQ -->
+      <section class="section section-alt" id="faq">
     <div class="container" style="max-width:860px;">
       <div class="section-head">
-        <span class="eyebrow">자주 묻는 질문</span>
-        <h2 class="section-title">검토 전 가장 많이 확인하시는 5가지</h2>
+        <span class="section-label">08 · FAQ</span>
+        <h2 class="section-title">자주 묻는 질문</h2>
       </div>
       <div class="faq-list">
         {faqs.map((item) => (
