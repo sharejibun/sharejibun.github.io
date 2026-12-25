@@ -2,7 +2,7 @@ export const SITE_CONFIG = {
   /** 상호 (법인명 변경 시 이곳만 수정) */
   brandName: '공유지분매입센터',
   brandSub: '공유지분 직접 매입 실무 검토',
-  siteTitle: '공유지분 단독매도·상속·토지 지분 매입 | 공유지분매입센터',
+  siteTitle: '지분매매 | 지분부동산 공유지분 매입',
   siteDescription:
     '공유자 동의 없는 단독매도(민법 제263조)와 상속·토지·임야 소수지분 직접 매입 검토. 카카오톡·문자로 비공개 1차 상담을 제공합니다.',
   siteUrl: (import.meta.env.SITE || 'https://sharejibun.github.io').replace(/\/$/, ''),
