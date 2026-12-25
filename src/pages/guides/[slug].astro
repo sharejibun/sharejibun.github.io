@@ -45,7 +45,7 @@ const related = GUIDE_ARTICLES.filter((g) => g.slug !== article.slug).slice(0, 3
 ---
 
 <BaseLayout
-  title={`${article.title} | ${SITE_CONFIG.brandName}`}
+  title={`${article.seoTitle} | ${SITE_CONFIG.brandName}`}
   description={article.description}
   ogImage={article.ogImage}
   canonicalPath={canonicalPath}

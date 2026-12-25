@@ -1,6 +1,7 @@
 export interface GuideArticle {
   slug: string;
   category: '단독매도·비밀보장' | '상속지분·토지·임야';
+  seoTitle: string;
   title: string;
   description: string;
   pubDate: string;
@@ -13,9 +14,10 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   {
     slug: 'co-owner-without-consent-civil-263',
     category: '단독매도·비밀보장',
+    seoTitle: '공유자 동의 없는 지분 단독매도(민법 263조)',
     title: '공유자 동의 없이 내 지분만 파는 법: 민법 제263~268조 실무 기준',
     description:
-      '다른 공유자와 연락이 끊기거나 동의가 없을 때 내 지분만 매도할 수 있는 민법 제263조의 법적 근거와 전원·과반 동의가 필요한 행위의 차이를 정리했습니다.',
+      '타 공유자 동의나 연락 없이 내 지분만 단독 매도할 수 있는 민법 제263조 근거와 전원·과반 동의 대상 행위를 비교합니다.',
     pubDate: '2026-12-23',
     ogImage: '/og/solo-sale.png',
     keywords: ['공유지분 단독매도', '민법 제263조', '공유자 동의 없이 매도'],
@@ -48,9 +50,10 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   {
     slug: 'secret-share-sale-4-step-process',
     category: '단독매도·비밀보장',
+    seoTitle: '타 공유자 미연락 비공개 지분 매매 4단계',
     title: '타 공유자 미연락 비밀보장 지분 매매: 30일 실거래가 신고·등기 4단계',
     description:
-      '다른 공유자에게 알리지 않고 문자·카톡 우선으로 진행하는 공유지분 직접 매입 절차와 부동산 거래신고 등에 관한 법률 제3조(30일), 대법원 등기예규 제1313호 기준을 안내합니다.',
+      '타 공유자 미연락 원칙으로 진행하는 비공개 지분 직접 매입 4단계와 30일 이내 실거래가 신고·단독 등기 기준을 안내합니다.',
     pubDate: '2026-12-23',
     ogImage: '/og/solo-sale.png',
     keywords: ['공유지분 비밀보장', '실거래가 신고 30일', '대법원 등기예규 제1313호'],
@@ -80,6 +83,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   {
     slug: 'three-options-before-share-sale',
     category: '단독매도·비밀보장',
+    seoTitle: '연락 두절·협의 거절 시 지분 단독매도 기준',
     title: '연락 두절·협의 거절 시 지분 단독 매도 판단 기준: 보유 지속 vs 비공개 정리',
     description:
       '타 공유자와 연락이 끊겼거나 합의가 어려울 때 장기 보유·소송·비공개 직접 매도의 소요 기간과 세금·감정 소모 차이를 정리했습니다.',
@@ -110,9 +114,10 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   {
     slug: '2026-inherited-minority-share-tax',
     category: '상속지분·토지·임야',
+    seoTitle: '2026 공동상속주택 소수지분 세무 요약',
     title: '2026년 5월 10일 이후 공동상속주택 소수지분 세무 요약 (취득세·양도세·종부세)',
     description:
-      '다주택자 양도세 중과 유예 종료(2026년 5월 9일) 이후 공동상속주택 소수지분의 주택 수 판정 기준을 지방세법·소득세법·종합부동산세법 시행령 기준으로 정리했습니다.',
+      '2026년 5월 10일 이후 공동상속주택 소수지분의 취득세·양도세·종부세 주택 수 판정 기준을 시행령 중심으로 정리했습니다.',
     pubDate: '2026-12-23',
     ogImage: '/og/inherit-land.png',
     keywords: ['2026년 5월 10일 양도세 중과', '공동상속주택 소수지분', '종부세 40% 5년'],
@@ -142,9 +147,10 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   {
     slug: 'additional-share-purchase-surcharge-warning',
     category: '상속지분·토지·임야',
+    seoTitle: '상속 소수지분 vs 추가 매입 지분 중과 차이',
     title: '상속 소수지분 양도 vs 추가 매입 지분 중과 차이 (사전-2020-법규재산-0566)',
     description:
-      '상속받은 소수지분은 중과 배제로 보더라도 다른 상속인 지분을 매매로 추가 취득한 부분은 중과 판정이 달라질 수 있다는 국세청 해석의 실무 포인트를 짚어봅니다.',
+      '상속 소수지분과 타 상속인 지분을 매매로 추가 취득한 지분의 양도세 중과 판정 차이(국세청 해석)를 실무 기준으로 짚어봅니다.',
     pubDate: '2026-12-23',
     ogImage: '/og/inherit-land.png',
     keywords: ['사전-2020-법규재산-0566', '상속 소수지분 양도세', '추가 매입 지분 중과'],
@@ -168,9 +174,10 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   {
     slug: 'land-forest-4-filters-and-family-agreement',
     category: '상속지분·토지·임야',
+    seoTitle: '상속 토지·임야 비사업용 특례와 4대 필터',
     title: '상속 토지·임야 비사업용 중과 제외 3축과 매입 불가 4대 필터 정리',
     description:
-      '소득세법 시행령 제168조의14 등 비사업용(+10%p) 중과 제외 기준(3년·5년·8년 재촌)과 농취증·종중 총유·기획부동산·맹지 4대 불가 필터를 정리했습니다.',
+      '상속 토지·임야 비사업용 중과 제외 기준(3년·5년·8년)과 농취증·종중 총유·기획부동산·맹지 매입 제외 기준을 정리했습니다.',
     pubDate: '2026-12-23',
     ogImage: '/og/inherit-land.png',
     keywords: ['상속 토지 비사업용 제외', '소득세법 시행령 제168조의14', '토지 임야 지분 매입 불가'],

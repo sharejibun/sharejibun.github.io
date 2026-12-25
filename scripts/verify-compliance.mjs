@@ -161,6 +161,14 @@ for (const file of htmlFiles) {
     ]) {
       if (!chk.ok) errors.push(`[${rel}] Missing SEO tag: ${chk.label}`);
     }
+    const titleVal = html.match(/<title>([^<]+)<\/title>/i)?.[1] || '';
+    const ogTitleVal = html.match(/<meta[^>]+property="og:title"[^>]+content="([^"]+)"/i)?.[1] || '';
+    const descVal = html.match(/<meta[^>]+name="description"[^>]+content="([^"]+)"/i)?.[1] || '';
+    const ogDescVal = html.match(/<meta[^>]+property="og:description"[^>]+content="([^"]+)"/i)?.[1] || '';
+    if (titleVal.length > 40) errors.push(`[${rel}] <title> exceeds 40 chars (${titleVal.length}): ${titleVal}`);
+    if (ogTitleVal.length > 40) errors.push(`[${rel}] og:title exceeds 40 chars (${ogTitleVal.length}): ${ogTitleVal}`);
+    if (descVal.length > 80) errors.push(`[${rel}] description exceeds 80 chars (${descVal.length}): ${descVal}`);
+    if (ogDescVal.length > 80) errors.push(`[${rel}] og:description exceeds 80 chars (${ogDescVal.length}): ${ogDescVal}`);
   }
 
   if (rel === 'index.html') {
