@@ -16,29 +16,43 @@ interface Props {
 }
 
 const { article } = Astro.props;
-const htmlBody = await marked.parse(article.bodyMarkdown);
+const rawHtmlBody = await marked.parse(article.bodyMarkdown);
+const htmlBody = rawHtmlBody.replace(
+  /<table>([\s\S]*?)<\/table>/g,
+  '<div class="table-wrap" role="region" aria-label="실무 비교표"><table>$1</table></div>',
+);
 const canonicalPath = `/guides/${article.slug}/`;
 
 const articleSchema: Record<string, unknown> = {
-  '@context': 'https://schema.org',
   '@type': 'Article',
+  '@id': `${absoluteUrl(canonicalPath)}#article`,
   headline: article.title,
   description: article.description,
   datePublished: article.pubDate,
-  dateModified: article.pubDate,
+  dateModified: article.updatedDate,
   inLanguage: 'ko-KR',
   keywords: article.keywords.join(', '),
-  mainEntityOfPage: absoluteUrl(canonicalPath),
+  mainEntityOfPage: { '@id': `${absoluteUrl(canonicalPath)}#webpage` },
   image: [absoluteUrl(article.ogImage)],
-  author: {
-    '@type': 'Organization',
-    name: SITE_CONFIG.brandName,
+  author: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+  publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+  speakable: {
+    '@type': 'SpeakableSpecification',
+    cssSelector: ['h1', '.aeo-bluf'],
   },
-  publisher: {
-    '@type': 'Organization',
-    name: SITE_CONFIG.brandName,
-    url: `${SITE_CONFIG.siteUrl}/`,
-  },
+};
+
+const guideFaqSchema: Record<string, unknown> = {
+  '@type': 'FAQPage',
+  '@id': `${absoluteUrl(canonicalPath)}#faq`,
+  mainEntity: article.faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
 };
 
 const related = GUIDE_ARTICLES.filter((g) => g.slug !== article.slug).slice(0, 3);
@@ -48,13 +62,14 @@ const related = GUIDE_ARTICLES.filter((g) => g.slug !== article.slug).slice(0, 3
   title={`${article.seoTitle} | ${SITE_CONFIG.brandName}`}
   description={article.description}
   ogImage={article.ogImage}
+  ogType="article"
   canonicalPath={canonicalPath}
   breadcrumbs={[
     { name: '홈', path: '/' },
     { name: '실무 가이드', path: '/guides/' },
     { name: article.title, path: canonicalPath },
   ]}
-  extraSchemas={[articleSchema]}
+  extraSchemas={[articleSchema, guideFaqSchema]}
 >
   <section class="section" style="padding-top:44px;">
     <div class="container">
@@ -69,11 +84,28 @@ const related = GUIDE_ARTICLES.filter((g) => g.slug !== article.slug).slice(0, 3
         <h1 style="margin:4px 0 10px; font-size:clamp(1.48rem, 3vw, 1.98rem); line-height:1.3; letter-spacing:-0.025em;">
           {article.title}
         </h1>
-        <p class="num" style="margin:0 0 28px; color:var(--ink-caption); font-size:0.86rem;">
-          기준일: {article.pubDate} · {SITE_CONFIG.brandName}
+        <p class="num" style="margin:0 0 20px; color:var(--ink-caption); font-size:0.86rem;">
+          최종 검토일: {article.updatedDate} · {SITE_CONFIG.brandName}
         </p>
 
+        <div class="aeo-bluf" role="note" aria-label="핵심 답변 요약">
+          <span class="aeo-bluf-label">핵심 요약</span>
+          <p>{article.bluf}</p>
+        </div>
+
         <div class="article-body" set:html={htmlBody} />
+
+        <div class="block-gap" style="margin-top:34px;">
+          <h2 class="sub-heading">자주 묻는 질문</h2>
+          <div class="faq-list">
+            {article.faqs.map((item) => (
+              <details class="faq-item">
+                <summary>{item.q}</summary>
+                <div class="faq-body">{item.a}</div>
+              </details>
+            ))}
+          </div>
+        </div>
 
         <div class="note-box" style="margin-top:32px;">
           <strong>법령·세무 면책:</strong> {SITE_CONFIG.disclaimerTax}

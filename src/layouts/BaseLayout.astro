@@ -15,6 +15,7 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
   canonicalPath?: string;
   breadcrumbs?: BreadcrumbItem[];
   extraSchemas?: Record<string, unknown>[];
@@ -25,6 +26,7 @@ const {
   title = SITE_CONFIG.siteTitle,
   description = SITE_CONFIG.siteDescription,
   ogImage = '/og/default.png',
+  ogType = 'website',
   canonicalPath = Astro.url.pathname,
   breadcrumbs = [{ name: '홈', path: '/' }],
   extraSchemas = [],
@@ -34,8 +36,7 @@ const {
 const canonicalUrl = absoluteUrl(canonicalPath);
 const ogImageUrl = absoluteUrl(ogImage);
 
-const orgSchema: Record<string, unknown> = {
-  '@context': 'https://schema.org',
+const orgNode: Record<string, unknown> = {
   '@type': 'Organization',
   '@id': `${SITE_CONFIG.siteUrl}/#organization`,
   name: SITE_CONFIG.brandName,
@@ -44,9 +45,43 @@ const orgSchema: Record<string, unknown> = {
   sameAs: [SITE_CONFIG.kakaoUrl, SITE_CONFIG.smsUrl],
 };
 
-const breadcrumbSchema: Record<string, unknown> = {
-  '@context': 'https://schema.org',
+const serviceNode: Record<string, unknown> = {
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_CONFIG.siteUrl}/#service`,
+  name: SITE_CONFIG.brandName,
+  url: `${SITE_CONFIG.siteUrl}/`,
+  areaServed: 'KR',
+  serviceType: ['지분매매 검토', '지분부동산 직접 매입', '공유지분 단독매도 검토', '상속 소수지분 매입 검토'],
+  provider: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+};
+
+const websiteNode: Record<string, unknown> = {
+  '@type': 'WebSite',
+  '@id': `${SITE_CONFIG.siteUrl}/#website`,
+  name: SITE_CONFIG.brandName,
+  url: `${SITE_CONFIG.siteUrl}/`,
+  inLanguage: 'ko-KR',
+  publisher: { '@id': `${SITE_CONFIG.siteUrl}/#organization` },
+};
+
+const webPageNode: Record<string, unknown> = {
+  '@type': 'WebPage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  isPartOf: { '@id': `${SITE_CONFIG.siteUrl}/#website` },
+  about: { '@id': `${SITE_CONFIG.siteUrl}/#service` },
+  inLanguage: 'ko-KR',
+  speakable: {
+    '@type': 'SpeakableSpecification',
+    cssSelector: ['h1', '.aeo-bluf'],
+  },
+};
+
+const breadcrumbNode: Record<string, unknown> = {
   '@type': 'BreadcrumbList',
+  '@id': `${canonicalUrl}#breadcrumb`,
   itemListElement: breadcrumbs.map((crumb, idx) => ({
     '@type': 'ListItem',
     position: idx + 1,
@@ -55,7 +90,15 @@ const breadcrumbSchema: Record<string, unknown> = {
   })),
 };
 
-const schemas = [orgSchema, breadcrumbSchema, ...extraSchemas];
+const normalizedExtras = extraSchemas.map((item) => {
+  const { '@context': _ctx, ...rest } = item;
+  return rest;
+});
+
+const graphSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@graph': [orgNode, serviceNode, websiteNode, webPageNode, breadcrumbNode, ...normalizedExtras],
+};
 ---
 
 <!doctype html>
@@ -86,7 +129,7 @@ const schemas = [orgSchema, breadcrumbSchema, ...extraSchemas];
     />
 
     <!-- Open Graph (카카오톡 미리보기 1200x630 규격 절대경로) -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:site_name" content={SITE_CONFIG.brandName} />
     <meta property="og:title" content={title} />
@@ -109,7 +152,7 @@ const schemas = [orgSchema, breadcrumbSchema, ...extraSchemas];
       <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE_CONFIG.ga4MeasurementId}`}></script>
     )}
 
-    <JsonLd data={schemas} />
+    <JsonLd data={graphSchema} />
   </head>
   <body>
     <Header />

@@ -68,23 +68,43 @@ for (const cssFile of cssFiles) {
   }
 }
 
-for (const reqFile of ['rss.xml', 'robots.txt', 'sitemap.xml', 'sitemap-index.xml']) {
-  if (!existsSync(join(distDir, reqFile))) errors.push(`Missing required SEO file: ${reqFile}`);
+for (const reqFile of ['rss.xml', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt']) {
+  if (!existsSync(join(distDir, reqFile))) errors.push(`Missing required SEO/AEO file: ${reqFile}`);
 }
 
 if (existsSync(join(distDir, 'robots.txt'))) {
   const robots = await readFile(join(distDir, 'robots.txt'), 'utf8');
-  if (!/User-agent:\s*Yeti/i.test(robots) || !/User-agent:\s*Googlebot/i.test(robots)) {
-    errors.push('robots.txt must allow both Naver Yeti and Googlebot.');
+  for (const bot of ['Yeti', 'Googlebot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'GPTBot']) {
+    if (!new RegExp(`User-agent:\\s*${bot}`, 'i').test(robots)) {
+      errors.push(`robots.txt must explicitly allow ${bot}.`);
+    }
+  }
+  if (/sitemap-index\.xml/i.test(robots)) {
+    errors.push('robots.txt must not reference deprecated sitemap-index.xml.');
   }
 }
 
 if (existsSync(join(distDir, 'rss.xml'))) {
   const rss = await readFile(join(distDir, 'rss.xml'), 'utf8');
   if (!rss.includes('<content:encoded>')) errors.push('rss.xml must include <content:encoded>.');
+  if (/undefined/i.test(rss)) errors.push('rss.xml contains "undefined" string.');
   for (const item of BANNED_REGEXES) {
     item.re.lastIndex = 0;
     if (item.re.test(rss)) errors.push(`[rss.xml] Banned pattern: ${item.label}`);
+  }
+}
+
+for (const llmsFile of ['llms.txt', 'llms-full.txt']) {
+  const p = join(distDir, llmsFile);
+  if (existsSync(p)) {
+    const txt = await readFile(p, 'utf8');
+    for (const item of BANNED_REGEXES) {
+      item.re.lastIndex = 0;
+      if (item.re.test(txt)) errors.push(`[${llmsFile}] Banned pattern: ${item.label}`);
+    }
+    if (!txt.includes('jibun-sale-documents-and-procedure')) {
+      errors.push(`[${llmsFile}] Missing guide links.`);
+    }
   }
 }
 
@@ -175,6 +195,15 @@ for (const file of htmlFiles) {
     if (!/"@type"\s*:\s*"FAQPage"/i.test(html)) {
       errors.push(`[${rel}] Missing FAQPage JSON-LD.`);
     }
+    if (!/"@type"\s*:\s*"SpeakableSpecification"/i.test(html)) {
+      errors.push(`[${rel}] Missing SpeakableSpecification JSON-LD.`);
+    }
+    for (const kw of ['지분매매', '지분부동산', '공유지분']) {
+      if (!text.includes(kw)) errors.push(`[${rel}] Body missing target keyword: ${kw}`);
+    }
+    if (!html.includes('class="aeo-bluf"')) {
+      errors.push(`[${rel}] Missing .aeo-bluf summary block.`);
+    }
     for (const leak of [
       '매도 전 3대 현실 대안',
       '리스크 할인 구조 안내',
@@ -190,9 +219,33 @@ for (const file of htmlFiles) {
       }
     }
   }
-  if (rel.startsWith('guides/') && rel !== 'guides/index.html' && !/"@type"\s*:\s*"Article"/i.test(html)) {
-    errors.push(`[${rel}] Missing Article JSON-LD.`);
+  if (rel.startsWith('guides/') && rel !== 'guides/index.html') {
+    if (!/"@type"\s*:\s*"Article"/i.test(html)) errors.push(`[${rel}] Missing Article JSON-LD.`);
+    if (!/"@type"\s*:\s*"FAQPage"/i.test(html)) errors.push(`[${rel}] Missing FAQPage JSON-LD.`);
+    if (!/"@type"\s*:\s*"SpeakableSpecification"/i.test(html)) errors.push(`[${rel}] Missing SpeakableSpecification JSON-LD.`);
+    if (!html.includes('class="aeo-bluf"')) errors.push(`[${rel}] Missing .aeo-bluf summary block.`);
   }
+}
+
+const guideHtmlFiles = htmlFiles.filter((f) => {
+  const rel = relative(distDir, f).replaceAll('\\', '/');
+  return rel.startsWith('guides/') && rel !== 'guides/index.html';
+});
+const guideParagraphs = [];
+for (const gf of guideHtmlFiles) {
+  const gHtml = await readFile(gf, 'utf8');
+  const bodyMatch = gHtml.match(/<div class="article-body">([\s\S]*?)<\/div>\s*<div class="block-gap"/);
+  if (bodyMatch) {
+    for (const pm of bodyMatch[1].matchAll(/<p>([\s\S]*?)<\/p>/g)) {
+      const pTxt = stripTags(pm[1]).trim();
+      if (pTxt.length > 20) guideParagraphs.push(pTxt);
+    }
+  }
+}
+const uniqueGuideParagraphs = new Set(guideParagraphs);
+const dupRatio = guideParagraphs.length ? (guideParagraphs.length - uniqueGuideParagraphs.size) / guideParagraphs.length : 0;
+if (dupRatio >= 0.05) {
+  errors.push(`Guide paragraph duplication ratio too high: ${(dupRatio * 100).toFixed(1)}%`);
 }
 
 if (errors.length > 0) {
